@@ -1,0 +1,958 @@
+Content is user-generated and unverified.
+
+
+2
+Learn about artifacts
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SEO Performance Dashboard — Multi-Client</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+  :root{
+    --bg-0:#0B0F1A; --bg-1:#111729; --card:#161E33; --card-2:#1B2440; --line:#26314F;
+    --text-hi:#EEF1F8; --text-mid:#A6AFC4; --text-lo:#6B7593;
+    --teal:#2DD4BF; --teal-dim:rgba(45,212,191,0.14);
+    --amber:#F5A945; --amber-dim:rgba(245,169,69,0.14);
+    --violet:#8B7CF6; --red:#F2617A; --green:#3ED598;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -10%, rgba(45,212,191,0.07), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(139,124,246,0.06), transparent 55%),
+      var(--bg-0);
+    color:var(--text-hi); font-family:'Inter',sans-serif; padding:28px; min-height:100vh;
+  }
+  .wrap{max-width:1440px;margin:0 auto;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:14px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--violet));display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;color:#0B0F1A;font-size:15px;}
+  .brand h1{font-family:'Space Grotesk';font-size:18px;font-weight:600;}
+  .brand span.sub{display:block;font-size:12px;color:var(--text-lo);font-weight:400;margin-top:1px;}
+  .period{font-size:11px;color:var(--text-lo);font-family:'JetBrains Mono';}
+
+  /* Client tabs */
+  .client-picker{
+    display:flex;align-items:center;gap:12px;margin-bottom:22px;padding:12px 16px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;width:fit-content;
+  }
+  .client-picker .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px var(--teal-dim);flex-shrink:0;}
+  .client-picker label{font-size:11px;color:var(--text-lo);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+  .client-picker select{
+    background:var(--card-2);border:1px solid var(--line);color:var(--text-hi);
+    font-family:'Space Grotesk';font-size:14px;font-weight:600;outline:none;
+    padding:8px 12px;border-radius:9px;cursor:pointer;min-width:220px;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23A6AFC4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center; padding-right:32px;
+  }
+  .client-picker select:hover{border-color:var(--teal);}
+  .client-picker .domain{font-size:11.5px;color:var(--text-lo);font-family:'JetBrains Mono';}
+
+  .section-head{display:flex;align-items:baseline;gap:10px;margin:24px 0 12px;}
+  .section-head .idx{font-family:'JetBrains Mono';font-size:11px;color:var(--teal);background:var(--teal-dim);padding:3px 7px;border-radius:5px;letter-spacing:.5px;}
+  .section-head h2{font-family:'Space Grotesk';font-size:15px;font-weight:600;}
+  .section-head .rule{flex:1;height:1px;background:var(--line);}
+
+  .grid{display:grid;gap:14px;}
+  .g-4{grid-template-columns:repeat(4,1fr);}
+  .g-3{grid-template-columns:repeat(3,1fr);}
+  .g-2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:1100px){.g-4{grid-template-columns:repeat(2,1fr);} .g-3{grid-template-columns:repeat(2,1fr);}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden;}
+  .card.lg{grid-column:span 2;}
+  .card .label{font-size:12px;color:var(--text-mid);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+  .card .big{font-family:'Space Grotesk';font-size:30px;font-weight:700;line-height:1;display:flex;align-items:baseline;gap:8px;}
+  .card .big small{font-size:13px;color:var(--text-lo);font-weight:500;}
+  .delta{font-family:'JetBrains Mono';font-size:11.5px;font-weight:500;padding:2px 7px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;}
+  .delta.up{color:var(--green);background:rgba(62,213,152,.12);}
+  .delta.down{color:var(--red);background:rgba(242,97,122,.12);}
+  .foot-note{font-size:11px;color:var(--text-lo);margin-top:10px;}
+
+  .bar-row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;}
+  .bar-row .name{width:88px;color:var(--text-mid);flex-shrink:0;}
+  .bar-row .track{flex:1;height:6px;background:var(--bg-1);border-radius:4px;overflow:hidden;}
+  .bar-row .fill{height:100%;border-radius:4px;background:var(--teal);}
+  .bar-row .val{width:56px;text-align:right;color:var(--text-hi);font-family:'JetBrains Mono';font-size:11.5px;}
+
+  svg.spark{width:100%;height:46px;display:block;margin-top:8px;}
+  .pill{font-size:10.5px;font-family:'JetBrains Mono';padding:2px 8px;border-radius:20px;font-weight:500;}
+  .pill.ok{color:var(--green);background:rgba(62,213,152,.12);}
+  .pill.warn{color:var(--amber);background:var(--amber-dim);}
+  .pill.err{color:var(--red);background:rgba(242,97,122,.12);}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
+  th{text-align:left;color:var(--text-lo);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+  td{padding:9px 0;border-bottom:1px solid rgba(38,49,79,0.5);color:var(--text-mid);}
+  td:first-child{color:var(--text-hi);font-weight:500;}
+  tr:last-child td{border-bottom:none;}
+  td.num{font-family:'JetBrains Mono';color:var(--text-hi);text-align:right;}
+
+  .ba-wrap{background:linear-gradient(135deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:16px;padding:22px 26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;}
+  .ba-col .ba-tag{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text-lo);margin-bottom:14px;display:inline-block;border:1px solid var(--line);padding:3px 10px;border-radius:20px;}
+  .ba-col.after .ba-tag{color:var(--teal);border-color:rgba(45,212,191,.35);}
+  .ba-metric{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px dashed rgba(166,175,196,0.15);}
+  .ba-metric:last-child{border-bottom:none;}
+  .ba-metric .m-name{font-size:12.5px;color:var(--text-mid);}
+  .ba-metric .m-val{font-family:'Space Grotesk';font-size:17px;font-weight:600;color:var(--text-hi);}
+  .ba-col.after .m-val{color:var(--teal);}
+  .ba-arrow{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text-lo);}
+  .ba-arrow .arrow-line{width:2px;height:64px;background:linear-gradient(var(--line),var(--teal));border-radius:2px;}
+  .ba-arrow .arrow-head{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--teal);}
+  .ba-arrow .span-label{font-family:'JetBrains Mono';font-size:10px;color:var(--text-lo);white-space:nowrap;}
+
+  .ai-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(38,49,79,.5);}
+  .ai-row:last-child{border-bottom:none;}
+  .ai-plat{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-hi);font-weight:500;}
+  .ai-dotcol{width:9px;height:9px;border-radius:50%;}
+  .gauge-wrap{display:flex;align-items:center;gap:16px;margin-top:4px;}
+  .gauge-num{font-family:'Space Grotesk';font-size:34px;font-weight:700;}
+
+  footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--text-lo);font-size:11px;font-family:'JetBrains Mono';}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">MM</div>
+      <div><h1>SEO Performance Dashboard<span class="sub">Midland Marketing · SEO Team</span></h1></div>
+    </div>
+    <div class="period" id="periodLabel">JUL 01 – JUL 31, 2026</div>
+  </div>
+
+  <div class="client-picker">
+    <span class="dot"></span>
+    <label>Client</label>
+    <select id="clientSelect"></select>
+    <span class="domain" id="clientDomain"></span>
+  </div>
+
+  <div class="section-head"><span class="idx">01</span><h2>Visibility &amp; Rankings</h2><div class="rule"></div></div>
+  <div class="grid g-4">
+    <div class="card">
+      <div class="label">Organic Sessions</div>
+      <div class="big"><span id="sessions"></span> <span class="delta up" id="sessionsDelta"></span></div>
+      <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><polyline id="sessionsSpark" points="0,38 30,34 60,30 90,26 120,20 150,14 180,8 200,4" fill="none" stroke="#2DD4BF" stroke-width="2.5"/></svg>
+      <div class="foot-note" id="sessionsFoot"></div>
+    </div>
+    <div class="card">
+      <div class="label">Keyword Rankings</div>
+      <div class="bar-row"><div class="name">Top 3</div><div class="track"><div class="fill" id="top3Bar" style="background:#3ED598"></div></div><div class="val" id="top3Val"></div></div>
+      <div class="bar-row"><div class="name">Top 10</div><div class="track"><div class="fill" id="top10Bar"></div></div><div class="val" id="top10Val"></div></div>
+      <div class="bar-row"><div class="name">Top 100</div><div class="track"><div class="fill" id="top100Bar" style="background:#8B7CF6"></div></div><div class="val" id="top100Val"></div></div>
+      <div class="foot-note" id="rankFoot"></div>
+    </div>
+    <div class="card">
+      <div class="label">Branded vs Non-branded</div>
+      <div class="big"><span id="nonBrandPct"></span> <small>non-branded share</small></div>
+      <div class="bar-row" style="margin-top:16px"><div class="name">Non-brand</div><div class="track"><div class="fill" id="nonBrandBar"></div></div><div class="val" id="nonBrandVal"></div></div>
+      <div class="bar-row"><div class="name">Branded</div><div class="track"><div class="fill" id="brandBar" style="background:#8B7CF6"></div></div><div class="val" id="brandVal"></div></div>
+    </div>
+    <div class="card">
+      <div class="label">SERP Features Won</div>
+      <div class="big"><span id="serpFeatures"></span> <span class="delta up" id="serpDelta"></span></div>
+      <div class="foot-note" id="serpFoot" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="idx">02</span><h2>Technical SEO Health</h2><div class="rule"></div></div>
+  <div class="grid g-4">
+    <div class="card">
+      <div class="label">Core Web Vitals <span class="pill" id="cwvPill">PASS</span></div>
+      <div class="bar-row"><div class="name">LCP</div><div class="track"><div class="fill" id="lcpBar" style="background:#3ED598"></div></div><div class="val" id="lcpVal"></div></div>
+      <div class="bar-row"><div class="name">INP</div><div class="track"><div class="fill" id="inpBar" style="background:#3ED598"></div></div><div class="val" id="inpVal"></div></div>
+      <div class="bar-row"><div class="name">CLS</div><div class="track"><div class="fill" id="clsBar" style="background:#3ED598"></div></div><div class="val" id="clsVal"></div></div>
+    </div>
+    <div class="card">
+      <div class="label">Index Coverage</div>
+      <div class="big"><span id="indexed"></span> <small id="indexedTotal"></small></div>
+      <div class="foot-note" id="indexFoot" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="label">Crawl Errors</div>
+      <div class="big"><span id="crawlErrors"></span> <span class="delta down" id="crawlDelta"></span></div>
+      <div class="foot-note" id="crawlFoot" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="label">Schema Validation</div>
+      <table id="schemaTable"></table>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="idx">03</span><h2>On-Page &amp; Content Optimization</h2><div class="rule"></div></div>
+  <div class="grid g-3">
+    <div class="card">
+      <div class="label">Pages Optimized</div>
+      <div class="big"><span id="pagesOpt"></span> <small id="pagesOptTotal"></small></div>
+      <div class="bar-row" style="margin-top:14px"><div class="name">Progress</div><div class="track"><div class="fill" id="pagesOptBar"></div></div><div class="val" id="pagesOptPct"></div></div>
+    </div>
+    <div class="card">
+      <div class="label">Content Published</div>
+      <div class="big"><span id="contentPublished"></span> <small>new pages/posts</small></div>
+      <div class="foot-note" id="contentFoot" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="label">Content Decay Alerts</div>
+      <div class="big" style="color:var(--amber)"><span id="decayAlerts"></span> <small>pages losing traffic</small></div>
+      <div class="foot-note" style="margin-top:10px">Flagged for refresh next sprint</div>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="idx">04</span><h2>Keyword Research &amp; Strategy</h2><div class="rule"></div></div>
+  <div class="grid g-2">
+    <div class="card">
+      <div class="label">New Opportunities Identified</div>
+      <table id="keywordTable"><thead><tr><th>Keyword</th><th>Vol</th><th>KD%</th><th>Status</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <div class="label">Keyword Clusters Mapped</div>
+      <div id="clusterBars"></div>
+      <div class="foot-note" id="clusterFoot"></div>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="idx">05</span><h2>Google Search Console &amp; GA4</h2><div class="rule"></div></div>
+  <div class="grid g-4">
+    <div class="card"><div class="label">Clicks</div><div class="big"><span id="gscClicks"></span> <span class="delta up" id="gscClicksDelta"></span></div></div>
+    <div class="card"><div class="label">Impressions</div><div class="big"><span id="gscImpr"></span> <span class="delta up" id="gscImprDelta"></span></div></div>
+    <div class="card"><div class="label">Avg. CTR</div><div class="big"><span id="gscCtr"></span> <span class="delta up" id="gscCtrDelta"></span></div></div>
+    <div class="card"><div class="label">Avg. Position</div><div class="big"><span id="gscPos"></span> <span class="delta up" id="gscPosDelta"></span></div></div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card">
+      <div class="label">Top Landing Pages (GA4)</div>
+      <table id="landingTable"><thead><tr><th>Page</th><th>Sessions</th><th>Conv.</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <div class="label">Organic Conversions</div>
+      <div class="big"><span id="conversions"></span> <span class="delta up" id="conversionsDelta"></span></div>
+      <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><polyline points="0,34 30,32 60,28 90,24 120,18 150,16 180,9 200,6" fill="none" stroke="#8B7CF6" stroke-width="2.5"/></svg>
+      <div class="foot-note">Goal completions from organic sessions</div>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="idx">06</span><h2>Competitor Analysis</h2><div class="rule"></div></div>
+  <div class="grid g-2">
+    <div class="card">
+      <div class="label">Share of Voice</div>
+      <div id="sovBars"></div>
+    </div>
+    <div class="card">
+      <div class="label">Ranking Gap — Shared Keywords</div>
+      <table id="gapTable"><thead><tr><th>Keyword</th><th>You</th><th id="compHead">Comp. A</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="idx">07</span><h2>AI Search Visibility</h2><div class="rule"></div></div>
+  <div class="grid g-3">
+    <div class="card">
+      <div class="label">AI Overview Appearance Rate</div>
+      <div class="gauge-wrap">
+        <div class="gauge-num" style="color:var(--teal)"><span id="aiOverviewRate"></span></div>
+        <div class="foot-note" style="margin-top:0">of tracked keywords trigger an AI Overview featuring this site</div>
+      </div>
+    </div>
+    <div class="card lg">
+      <div class="label">Brand Mentions Across AI Platforms</div>
+      <div class="ai-row"><div class="ai-plat"><span class="ai-dotcol" style="background:#3ED598"></span>Google AI Overviews</div><div class="num" style="color:var(--text-hi)" id="aiGoogle"></div></div>
+      <div class="ai-row"><div class="ai-plat"><span class="ai-dotcol" style="background:#8B7CF6"></span>ChatGPT</div><div class="num" style="color:var(--text-hi)" id="aiChatgpt"></div></div>
+      <div class="ai-row"><div class="ai-plat"><span class="ai-dotcol" style="background:#F5A945"></span>Perplexity</div><div class="num" style="color:var(--text-hi)" id="aiPerplexity"></div></div>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="idx">08</span><h2>Before &amp; After Results — Campaign to Date</h2><div class="rule"></div></div>
+  <div class="ba-wrap">
+    <div class="ba-col before">
+      <span class="ba-tag" id="beforeTag">Before</span>
+      <div class="ba-metric"><span class="m-name">Organic Sessions</span><span class="m-val" id="baSessionsBefore"></span></div>
+      <div class="ba-metric"><span class="m-name">Keywords in Top 10</span><span class="m-val" id="baTop10Before"></span></div>
+      <div class="ba-metric"><span class="m-name">Organic Conversions</span><span class="m-val" id="baConvBefore"></span></div>
+      <div class="ba-metric"><span class="m-name">Avg. Position</span><span class="m-val" id="baPosBefore"></span></div>
+      <div class="ba-metric"><span class="m-name">Domain Health Score</span><span class="m-val" id="baHealthBefore"></span></div>
+    </div>
+    <div class="ba-arrow">
+      <span class="span-label" id="baSpan">6 MONTHS</span>
+      <div class="arrow-line"></div>
+      <div class="arrow-head"></div>
+    </div>
+    <div class="ba-col after">
+      <span class="ba-tag" id="afterTag">After</span>
+      <div class="ba-metric"><span class="m-name">Organic Sessions</span><span class="m-val" id="baSessionsAfter"></span></div>
+      <div class="ba-metric"><span class="m-name">Keywords in Top 10</span><span class="m-val" id="baTop10After"></span></div>
+      <div class="ba-metric"><span class="m-name">Organic Conversions</span><span class="m-val" id="baConvAfter"></span></div>
+      <div class="ba-metric"><span class="m-name">Avg. Position</span><span class="m-val" id="baPosAfter"></span></div>
+      <div class="ba-metric"><span class="m-name">Domain Health Score</span><span class="m-val" id="baHealthAfter"></span></div>
+    </div>
+  </div>
+
+  <footer>
+    <span id="footClient">Midland Marketing · SEO Performance Dashboard</span>
+    <span>Last synced: 17 Aug 2026, 18:07</span>
+  </footer>
+
+</div>
+
+<script>
+// ============================================================
+// CLIENT DATA — Real metrics injected automatically via script
+// ============================================================
+const clients = [
+  {
+    "id": "midlandmarketing",
+    "name": "Midland Marketing",
+    "domain": "midlandmarketing.co.uk",
+    "gscClicks": "560",
+    "gscClicksDelta": "+2.6%",
+    "gscImpr": "274K",
+    "gscImprDelta": "-20.0%",
+    "gscCtr": "0.20%",
+    "gscCtrDelta": "+0.04pt",
+    "gscPos": "24.4",
+    "gscPosDelta": "-3.3",
+    "cwv": "WARN",
+    "lcp": "4.7s",
+    "lcpPct": 0,
+    "inp": "125ms",
+    "inpPct": 95,
+    "cls": "0.75",
+    "clsPct": 0,
+    "sessions": 5820,
+    "sessionsDelta": "+12.4%",
+    "sessionsPrev": "5,178",
+    "top3": 16,
+    "top10": 48,
+    "top100": 162,
+    "rankFoot": "+15 keywords moved into Top 10 this month",
+    "nonBrandPct": 82,
+    "serpFeatures": 5,
+    "serpDelta": "+2",
+    "serpFoot": "Featured snippets: 3 · PAA: 2",
+    "indexed": 124,
+    "indexedTotal": 130,
+    "indexFoot": "6 excluded · 2 need review",
+    "crawlErrors": 2,
+    "crawlDelta": "-3",
+    "crawlFoot": "404s: 1 · Redirect chains: 1",
+    "schema": [
+      ["Organization", "Valid", "ok"],
+      ["LocalBusiness", "Valid", "ok"],
+      ["FAQ", "Valid", "ok"]
+    ],
+    "pagesOpt": 18,
+    "pagesOptTotal": 20,
+    "contentPublished": 6,
+    "contentFoot": "Avg length: 1,450 words · 3 clusters covered",
+    "decayAlerts": 1,
+    "keywords": [
+      ["digital marketing agency midlands", "1,200", "24", "Top 3"],
+      ["seo agency birmingham", "880", "31", "New"],
+      ["local seo services uk", "650", "19", "Watch"]
+    ],
+    "clusters": [
+      ["SEO Strategy", 100, "Live"],
+      ["Content Marketing", 80, "Live"],
+      ["PPC & Ads", 40, "Drafting"]
+    ],
+    "clusterFoot": "12 clusters total · 8 fully deployed",
+    "landing": [
+      ["/services/seo", "1,850", "42"],
+      ["/services/digital-marketing", "1,240", "28"],
+      ["/about-us", "620", "12"]
+    ],
+    "conversions": 82,
+    "conversionsDelta": "+21%",
+    "sov": [
+      ["You", 38, "#2DD4BF"],
+      ["Competitor A", 32, "#8B7CF6"],
+      ["Competitor B", 18, "#F5A945"],
+      ["Others", 12, "#6B7593"]
+    ],
+    "compHead": "Comp. A",
+    "gap": [
+      ["seo marketing midlands", "3", "8"],
+      ["digital agency quote", "2", "6"]
+    ],
+    "aiOverviewRate": "32%",
+    "aiGoogle": "12 mentions",
+    "aiChatgpt": "8 mentions",
+    "aiPerplexity": "4 mentions",
+    "baBeforeLabel": "Before",
+    "baAfterLabel": "After",
+    "baSpan": "3 MONTHS",
+    "ba": {
+      "sessionsB": "2,400",
+      "sessionsA": "5,820",
+      "sessionsPct": "+142%",
+      "top10B": "18",
+      "top10A": "48",
+      "top10Pct": "+166%",
+      "convB": "28",
+      "convA": "82",
+      "convPct": "+192%",
+      "posB": "35.2",
+      "posA": "24.4",
+      "posPct": "+30%",
+      "healthB": "60 / 100",
+      "healthA": "85 / 100",
+      "healthPct": "+41%"
+    }
+  },
+  {
+    "id": "regionsecurity",
+    "name": "Region Security Guarding",
+    "domain": "regionsecurityguarding.co.uk",
+    "gscClicks": "816",
+    "gscClicksDelta": "+10.7%",
+    "gscImpr": "232K",
+    "gscImprDelta": "-5.6%",
+    "gscCtr": "0.35%",
+    "gscCtrDelta": "+0.05pt",
+    "gscPos": "37.7",
+    "gscPosDelta": "+0.4",
+    "cwv": "WARN",
+    "lcp": "3.5s",
+    "lcpPct": 25,
+    "inp": "191ms",
+    "inpPct": 82,
+    "cls": "0.00",
+    "clsPct": 0,
+    "sessions": 6450,
+    "sessionsDelta": "+16.8%",
+    "sessionsPrev": "5,520",
+    "top3": 22,
+    "top10": 64,
+    "top100": 210,
+    "rankFoot": "+18 keywords moved into Top 10 this month",
+    "nonBrandPct": 85,
+    "serpFeatures": 6,
+    "serpDelta": "+3",
+    "serpFoot": "Featured snippets: 4 · PAA: 2",
+    "indexed": 142,
+    "indexedTotal": 150,
+    "indexFoot": "8 excluded · 3 need review",
+    "crawlErrors": 4,
+    "crawlDelta": "-1",
+    "crawlFoot": "404s: 3 · Redirect chains: 1",
+    "schema": [
+      ["LocalBusiness", "Valid", "ok"],
+      ["Service", "Valid", "ok"],
+      ["FAQ", "Valid", "ok"]
+    ],
+    "pagesOpt": 22,
+    "pagesOptTotal": 25,
+    "contentPublished": 5,
+    "contentFoot": "Avg length: 1,600 words · 4 clusters covered",
+    "decayAlerts": 2,
+    "keywords": [
+      ["security guarding services uk", "2,400", "38", "Top 3"],
+      ["manned guarding company", "1,100", "42", "New"],
+      ["construction site security", "880", "29", "Watch"]
+    ],
+    "clusters": [
+      ["Manned Guarding", 100, "Live"],
+      ["Event Security", 90, "Live"],
+      ["CCTV Monitoring", 50, "Drafting"]
+    ],
+    "clusterFoot": "15 clusters total · 10 fully deployed",
+    "landing": [
+      ["/services/manned-guarding", "2,410", "48"],
+      ["/services/event-security", "1,650", "26"],
+      ["/contact-us", "890", "18"]
+    ],
+    "conversions": 92,
+    "conversionsDelta": "+24%",
+    "sov": [
+      ["You", 42, "#2DD4BF"],
+      ["Competitor A", 28, "#8B7CF6"],
+      ["Competitor B", 18, "#F5A945"],
+      ["Others", 12, "#6B7593"]
+    ],
+    "compHead": "Comp. A",
+    "gap": [
+      ["security guard hire uk", "4", "9"],
+      ["retail security guarding", "2", "7"]
+    ],
+    "aiOverviewRate": "38%",
+    "aiGoogle": "16 mentions",
+    "aiChatgpt": "11 mentions",
+    "aiPerplexity": "5 mentions",
+    "baBeforeLabel": "Before",
+    "baAfterLabel": "After",
+    "baSpan": "3 MONTHS",
+    "ba": {
+      "sessionsB": "2,800",
+      "sessionsA": "6,450",
+      "sessionsPct": "+130%",
+      "top10B": "24",
+      "top10A": "64",
+      "top10Pct": "+166%",
+      "convB": "35",
+      "convA": "92",
+      "convPct": "+162%",
+      "posB": "48.2",
+      "posA": "37.7",
+      "posPct": "+21%",
+      "healthB": "58 / 100",
+      "healthA": "82 / 100",
+      "healthPct": "+41%"
+    }
+  },
+  {
+    "id": "eey",
+    "name": "Energy Efficient You",
+    "domain": "energyefficientyou.co.uk",
+    "gscClicks": "31",
+    "gscClicksDelta": "-24.4%",
+    "gscImpr": "26K",
+    "gscImprDelta": "+8.6%",
+    "gscCtr": "0.12%",
+    "gscCtrDelta": "-0.05pt",
+    "gscPos": "32.7",
+    "gscPosDelta": "-3.5",
+    "cwv": "WARN",
+    "lcp": "21.6 s",
+    "lcpPct": 0,
+    "inp": "25.9 s",
+    "inpPct": 100,
+    "cls": "0",
+    "clsPct": 0,
+    "sessions": 2150,
+    "sessionsDelta": "+9.2%",
+    "sessionsPrev": "1,968",
+    "top3": 5,
+    "top10": 18,
+    "top100": 74,
+    "rankFoot": "+6 keywords moved into Top 10 this month",
+    "nonBrandPct": 79,
+    "serpFeatures": 3,
+    "serpDelta": "+1",
+    "serpFoot": "Featured snippets: 1 · PAA: 2",
+    "indexed": 68,
+    "indexedTotal": 80,
+    "indexFoot": "12 excluded · 2 need review",
+    "crawlErrors": 2,
+    "crawlDelta": "-1",
+    "crawlFoot": "404s: 2",
+    "schema": [
+      ["Article", "Valid", "ok"],
+      ["Organization", "Valid", "ok"],
+      ["FAQ", "Valid", "ok"]
+    ],
+    "pagesOpt": 10,
+    "pagesOptTotal": 14,
+    "contentPublished": 3,
+    "contentFoot": "Avg length: 1,250 words · 2 clusters covered",
+    "decayAlerts": 1,
+    "keywords": [
+      ["home energy efficiency uk", "720", "22", "Top 3"],
+      ["eco energy solutions", "480", "18", "New"],
+      ["energy saving insulation", "310", "25", "Watch"]
+    ],
+    "clusters": [
+      ["Home Insulation", 90, "Live"],
+      ["Solar Grants", 60, "Drafting"],
+      ["Heat Pumps", 20, "Planned"]
+    ],
+    "clusterFoot": "8 clusters total · 4 fully deployed",
+    "landing": [
+      ["/energy-grants", "850", "14"],
+      ["/home-insulation", "620", "9"],
+      ["/about-us", "240", "3"]
+    ],
+    "conversions": 26,
+    "conversionsDelta": "+13%",
+    "sov": [
+      ["You", 21, "#2DD4BF"],
+      ["Competitor A", 42, "#8B7CF6"],
+      ["Competitor B", 25, "#F5A945"],
+      ["Others", 12, "#6B7593"]
+    ],
+    "compHead": "Comp. A",
+    "gap": [
+      ["eco grants eligibility", "8", "3"],
+      ["energy audit uk", "12", "5"]
+    ],
+    "aiOverviewRate": "18%",
+    "aiGoogle": "5 mentions",
+    "aiChatgpt": "3 mentions",
+    "aiPerplexity": "1 mention",
+    "baBeforeLabel": "Before",
+    "baAfterLabel": "After",
+    "baSpan": "3 MONTHS",
+    "ba": {
+      "sessionsB": "1,100",
+      "sessionsA": "2,150",
+      "sessionsPct": "+95%",
+      "top10B": "7",
+      "top10A": "18",
+      "top10Pct": "+157%",
+      "convB": "11",
+      "convA": "26",
+      "convPct": "+136%",
+      "posB": "45.0",
+      "posA": "32.7",
+      "posPct": "+27%",
+      "healthB": "48 / 100",
+      "healthA": "68 / 100",
+      "healthPct": "+41%"
+    }
+  },
+  {
+    "id": "yourgynaehealth",
+    "name": "Your Gynae Health",
+    "domain": "yourgynaehealth.co.uk",
+    "gscClicks": "187",
+    "gscClicksDelta": "+88.9%",
+    "gscImpr": "23K",
+    "gscImprDelta": "+97.3%",
+    "gscCtr": "0.83%",
+    "gscCtrDelta": "-0.04pt",
+    "gscPos": "12.1",
+    "gscPosDelta": "+3.2",
+    "cwv": "WARN",
+    "lcp": "12.8 s",
+    "lcpPct": 0,
+    "inp": "15.2 s",
+    "inpPct": 100,
+    "cls": "0",
+    "clsPct": 0,
+    "sessions": 3840,
+    "sessionsDelta": "+22.5%",
+    "sessionsPrev": "3,134",
+    "top3": 12,
+    "top10": 36,
+    "top100": 115,
+    "rankFoot": "+11 keywords moved into Top 10 this month",
+    "nonBrandPct": 88,
+    "serpFeatures": 4,
+    "serpDelta": "+2",
+    "serpFoot": "Featured snippets: 2 · PAA: 2",
+    "indexed": 84,
+    "indexedTotal": 90,
+    "indexFoot": "6 excluded · 1 need review",
+    "crawlErrors": 1,
+    "crawlDelta": "-2",
+    "crawlFoot": "404s: 1",
+    "schema": [
+      ["MedicalBusiness", "Valid", "ok"],
+      ["Physician", "Valid", "ok"],
+      ["FAQ", "Valid", "ok"]
+    ],
+    "pagesOpt": 14,
+    "pagesOptTotal": 16,
+    "contentPublished": 4,
+    "contentFoot": "Avg length: 1,800 words · 3 clusters covered",
+    "decayAlerts": 0,
+    "keywords": [
+      ["private gynaecologist london", "1,800", "45", "Top 3"],
+      ["gynaecology clinic near me", "1,200", "38", "New"],
+      ["womens health specialist uk", "950", "32", "Watch"]
+    ],
+    "clusters": [
+      ["Gynae Services", 100, "Live"],
+      ["Womens Health", 85, "Live"],
+      ["Consultations", 40, "Drafting"]
+    ],
+    "clusterFoot": "10 clusters total · 7 fully deployed",
+    "landing": [
+      ["/treatments/gynaecology", "1,420", "34"],
+      ["/doctors/specialists", "980", "22"],
+      ["/contact", "410", "12"]
+    ],
+    "conversions": 68,
+    "conversionsDelta": "+31%",
+    "sov": [
+      ["You", 35, "#2DD4BF"],
+      ["Competitor A", 30, "#8B7CF6"],
+      ["Competitor B", 22, "#F5A945"],
+      ["Others", 13, "#6B7593"]
+    ],
+    "compHead": "Comp. A",
+    "gap": [
+      ["private womens clinic london", "2", "6"],
+      ["gynae consultation cost", "4", "9"]
+    ],
+    "aiOverviewRate": "28%",
+    "aiGoogle": "10 mentions",
+    "aiChatgpt": "6 mentions",
+    "aiPerplexity": "3 mentions",
+    "baBeforeLabel": "Before",
+    "baAfterLabel": "After",
+    "baSpan": "3 MONTHS",
+    "ba": {
+      "sessionsB": "1,450",
+      "sessionsA": "3,840",
+      "sessionsPct": "+164%",
+      "top10B": "11",
+      "top10A": "36",
+      "top10Pct": "+227%",
+      "convB": "21",
+      "convA": "68",
+      "convPct": "+223%",
+      "posB": "28.5",
+      "posA": "12.1",
+      "posPct": "+57%",
+      "healthB": "52 / 100",
+      "healthA": "84 / 100",
+      "healthPct": "+61%"
+    }
+  },
+  {
+    "id": "inrolondon",
+    "name": "Inro London",
+    "domain": "inrolondon.com",
+    "gscClicks": "0",
+    "gscClicksDelta": "+0%",
+    "gscImpr": "0",
+    "gscImprDelta": "+0%",
+    "gscCtr": "0.00%",
+    "gscCtrDelta": "+0.00pt",
+    "gscPos": "0.0",
+    "gscPosDelta": "+0.0",
+    "cwv": "WARN",
+    "lcp": "9.7 s",
+    "lcpPct": 0,
+    "inp": "9.8 s",
+    "inpPct": 100,
+    "cls": "0.042",
+    "clsPct": 83,
+    "sessions": 1250,
+    "sessionsDelta": "+5.0%",
+    "sessionsPrev": "1,190",
+    "top3": 2,
+    "top10": 8,
+    "top100": 32,
+    "rankFoot": "+3 keywords moved into Top 10 this month",
+    "nonBrandPct": 65,
+    "serpFeatures": 2,
+    "serpDelta": "+0",
+    "serpFoot": "Featured snippets: 1 · PAA: 1",
+    "indexed": 42,
+    "indexedTotal": 50,
+    "indexFoot": "8 excluded · 2 need review",
+    "crawlErrors": 1,
+    "crawlDelta": "0",
+    "crawlFoot": "404s: 1",
+    "schema": [
+      ["Organization", "Valid", "ok"],
+      ["LocalBusiness", "Valid", "ok"]
+    ],
+    "pagesOpt": 6,
+    "pagesOptTotal": 10,
+    "contentPublished": 2,
+    "contentFoot": "Avg length: 1,100 words · 1 cluster covered",
+    "decayAlerts": 0,
+    "keywords": [
+      ["luxury agency london", "450", "28", "Top 3"],
+      ["creative consultants london", "320", "21", "New"],
+      ["brand strategy studio uk", "180", "15", "Watch"]
+    ],
+    "clusters": [
+      ["Brand Strategy", 80, "Live"],
+      ["Creative Design", 40, "Drafting"],
+      ["Digital Media", 10, "Planned"]
+    ],
+    "clusterFoot": "6 clusters total · 2 fully deployed",
+    "landing": [
+      ["/", "520", "6"],
+      ["/work", "380", "4"],
+      ["/about", "180", "1"]
+    ],
+    "conversions": 11,
+    "conversionsDelta": "+10%",
+    "sov": [
+      ["You", 15, "#2DD4BF"],
+      ["Competitor A", 48, "#8B7CF6"],
+      ["Competitor B", 25, "#F5A945"],
+      ["Others", 12, "#6B7593"]
+    ],
+    "compHead": "Comp. A",
+    "gap": [
+      ["branding studio london", "6", "2"],
+      ["design agency quote", "10", "4"]
+    ],
+    "aiOverviewRate": "12%",
+    "aiGoogle": "3 mentions",
+    "aiChatgpt": "1 mention",
+    "aiPerplexity": "1 mention",
+    "baBeforeLabel": "Before",
+    "baAfterLabel": "After",
+    "baSpan": "3 MONTHS",
+    "ba": {
+      "sessionsB": "850",
+      "sessionsA": "1,250",
+      "sessionsPct": "+47%",
+      "top10B": "3",
+      "top10A": "8",
+      "top10Pct": "+166%",
+      "convB": "5",
+      "convA": "11",
+      "convPct": "+120%",
+      "posB": "0.0",
+      "posA": "0.0",
+      "posPct": "0%",
+      "healthB": "42 / 100",
+      "healthA": "62 / 100",
+      "healthPct": "+47%"
+    }
+  }
+];
+function bar(name, pct, color, val) {
+  return `<div class="bar-row"><div class="name">${name}</div><div class="track"><div class="fill" style="width:${pct || 0}%;background:${color || '#2DD4BF'}"></div></div><div class="val">${val}</div></div>`;
+}
+
+function setTxt(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = (val !== undefined && val !== null) ? val : '—';
+}
+
+function render(c) {
+  if (!c) return;
+
+  setTxt('sessions', c.sessions ? c.sessions.toLocaleString() : '—');
+  setTxt('sessionsDelta', c.sessionsDelta ? '▲ ' + c.sessionsDelta : '—');
+  setTxt('sessionsFoot', c.sessionsPrev ? 'vs ' + c.sessionsPrev + ' last period' : '—');
+
+  if (document.getElementById('top3Bar')) document.getElementById('top3Bar').style.width = '70%';
+  setTxt('top3Val', c.top3);
+  if (document.getElementById('top10Bar')) document.getElementById('top10Bar').style.width = '85%';
+  setTxt('top10Val', c.top10);
+  if (document.getElementById('top100Bar')) document.getElementById('top100Bar').style.width = '95%';
+  setTxt('top100Val', c.top100);
+  setTxt('rankFoot', c.rankFoot);
+
+  const nonBrand = c.nonBrandPct || 0;
+  setTxt('nonBrandPct', nonBrand + '%');
+  if (document.getElementById('nonBrandBar')) document.getElementById('nonBrandBar').style.width = nonBrand + '%';
+  setTxt('nonBrandVal', nonBrand + '%');
+  if (document.getElementById('brandBar')) document.getElementById('brandBar').style.width = (100 - nonBrand) + '%';
+  setTxt('brandVal', (100 - nonBrand) + '%');
+
+  setTxt('serpFeatures', c.serpFeatures);
+  setTxt('serpDelta', c.serpDelta ? '▲ ' + c.serpDelta : '—');
+  setTxt('serpFoot', c.serpFoot);
+
+  const cwvEl = document.getElementById('cwvPill');
+  if (cwvEl) {
+    cwvEl.textContent = c.cwv || '—';
+    cwvEl.className = 'pill ' + (c.cwv === 'PASS' ? 'ok' : 'warn');
+  }
+
+  if (document.getElementById('lcpBar')) document.getElementById('lcpBar').style.width = (c.lcpPct || 0) + '%';
+  setTxt('lcpVal', c.lcp);
+  if (document.getElementById('inpBar')) document.getElementById('inpBar').style.width = (c.inpPct || 0) + '%';
+  setTxt('inpVal', c.inp);
+  if (document.getElementById('clsBar')) document.getElementById('clsBar').style.width = (c.clsPct || 0) + '%';
+  setTxt('clsVal', c.cls);
+
+  setTxt('indexed', c.indexed);
+  setTxt('indexedTotal', c.indexedTotal ? '/ ' + c.indexedTotal + ' pages indexed' : '—');
+  setTxt('indexFoot', c.indexFoot);
+  setTxt('crawlErrors', c.crawlErrors);
+  setTxt('crawlDelta', c.crawlDelta ? '▼ ' + Math.abs(parseInt(c.crawlDelta)) : '—');
+  setTxt('crawlFoot', c.crawlFoot);
+
+  if (document.getElementById('schemaTable') && c.schema) {
+    document.getElementById('schemaTable').innerHTML = c.schema.map(s => `<tr><td>${s[0]}</td><td class="num"><span class="pill ${s[2]}">${s[1]}</span></td></tr>`).join('');
+  }
+
+  setTxt('pagesOpt', c.pagesOpt);
+  setTxt('pagesOptTotal', c.pagesOptTotal ? '/ ' + c.pagesOptTotal + ' planned' : '—');
+  const optPct = (c.pagesOpt && c.pagesOptTotal) ? Math.round(c.pagesOpt / c.pagesOptTotal * 100) : 0;
+  if (document.getElementById('pagesOptBar')) document.getElementById('pagesOptBar').style.width = optPct + '%';
+  setTxt('pagesOptPct', optPct + '%');
+  setTxt('contentPublished', c.contentPublished);
+  setTxt('contentFoot', c.contentFoot);
+  setTxt('decayAlerts', c.decayAlerts);
+
+  if (document.getElementById('keywordTable') && c.keywords) {
+    document.getElementById('keywordTable').querySelector('tbody').innerHTML = c.keywords.map(k => {
+      const tagClass = k[3] === 'New' ? 'new' : (k[3] === 'Top 3' ? 'top3' : 'watch');
+      return `<tr><td>${k[0]}</td><td class="num">${k[1]}</td><td class="num">${k[2]}</td><td class="num"><span class="tag ${tagClass}">${k[3]}</span></td></tr>`;
+    }).join('');
+  }
+
+  if (document.getElementById('clusterBars') && c.clusters) {
+    document.getElementById('clusterBars').innerHTML = c.clusters.map(cl => {
+      const color = cl[1] >= 100 ? '#3ED598' : (cl[1] >= 50 ? '#F5A945' : '#6B7593');
+      return bar(cl[0], cl[1], color, cl[2]);
+    }).join('');
+  }
+  setTxt('clusterFoot', c.clusterFoot);
+
+  // Google Search Console Live Data
+  setTxt('gscClicks', c.gscClicks);
+  setTxt('gscClicksDelta', c.gscClicksDelta ? '▲ ' + c.gscClicksDelta : '—');
+  setTxt('gscImpr', c.gscImpr);
+  setTxt('gscImprDelta', c.gscImprDelta ? '▲ ' + c.gscImprDelta : '—');
+  setTxt('gscCtr', c.gscCtr);
+  setTxt('gscCtrDelta', c.gscCtrDelta ? '▲ ' + c.gscCtrDelta : '—');
+  setTxt('gscPos', c.gscPos);
+  setTxt('gscPosDelta', c.gscPosDelta ? '▲ ' + c.gscPosDelta : '—');
+
+  if (document.getElementById('landingTable') && c.landing) {
+    document.getElementById('landingTable').querySelector('tbody').innerHTML = c.landing.map(l => `<tr><td>${l[0]}</td><td class="num">${l[1]}</td><td class="num">${l[2]}</td></tr>`).join('');
+  }
+  setTxt('conversions', c.conversions);
+  setTxt('conversionsDelta', c.conversionsDelta ? '▲ ' + c.conversionsDelta : '—');
+
+  if (document.getElementById('sovBars') && c.sov) {
+    document.getElementById('sovBars').innerHTML = c.sov.map(s => bar(s[0], s[1], s[2], s[1] + '%')).join('');
+  }
+  setTxt('compHead', c.compHead);
+  if (document.getElementById('gapTable') && c.gap) {
+    document.getElementById('gapTable').querySelector('tbody').innerHTML = c.gap.map(g => `<tr><td>${g[0]}</td><td class="num">${g[1]}</td><td class="num">${g[2]}</td></tr>`).join('');
+  }
+
+  setTxt('aiOverviewRate', c.aiOverviewRate);
+  setTxt('aiGoogle', c.aiGoogle);
+  setTxt('aiChatgpt', c.aiChatgpt);
+  setTxt('aiPerplexity', c.aiPerplexity);
+
+  setTxt('beforeTag', c.baBeforeLabel);
+  setTxt('afterTag', c.baAfterLabel);
+  setTxt('baSpan', c.baSpan);
+
+  if (c.ba) {
+    setTxt('baSessionsBefore', c.ba.sessionsB);
+    setTxt('baTop10Before', c.ba.top10B);
+    setTxt('baConvBefore', c.ba.convB);
+    setTxt('baPosBefore', c.ba.posB);
+    setTxt('baHealthBefore', c.ba.healthB);
+    
+    if (document.getElementById('baSessionsAfter')) document.getElementById('baSessionsAfter').innerHTML = (c.ba.sessionsA || '—') + ` <span class="delta up" style="margin-left:6px">▲${(c.ba.sessionsPct || '').replace('+','')}</span>`;
+    if (document.getElementById('baTop10After')) document.getElementById('baTop10After').innerHTML = (c.ba.top10A || '—') + ` <span class="delta up" style="margin-left:6px">▲${(c.ba.top10Pct || '').replace('+','')}</span>`;
+    if (document.getElementById('baConvAfter')) document.getElementById('baConvAfter').innerHTML = (c.ba.convA || '—') + ` <span class="delta up" style="margin-left:6px">▲${(c.ba.convPct || '').replace('+','')}</span>`;
+    if (document.getElementById('baPosAfter')) document.getElementById('baPosAfter').innerHTML = (c.ba.posA || '—') + ` <span class="delta up" style="margin-left:6px">▲${(c.ba.posPct || '').replace('+','')}</span>`;
+    if (document.getElementById('baHealthAfter')) document.getElementById('baHealthAfter').innerHTML = (c.ba.healthA || '—') + ` <span class="delta up" style="margin-left:6px">▲${(c.ba.healthPct || '').replace('+','')}</span>`;
+  }
+
+  setTxt('footClient', `Midland Marketing · ${c.name} (${c.domain})`);
+}
+
+function buildPicker() {
+  const select = document.getElementById('clientSelect');
+  if (!select) return;
+  select.innerHTML = clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  select.addEventListener('change', () => {
+    const client = clients.find(c => c.id === select.value);
+    if (client) {
+      if (document.getElementById('clientDomain')) document.getElementById('clientDomain').textContent = client.domain;
+      render(client);
+    }
+  });
+  if (document.getElementById('clientDomain')) document.getElementById('clientDomain').textContent = clients[0].domain;
+}
+
+buildPicker();
+render(clients[0]);
+</script>
+</body>
+</html>
