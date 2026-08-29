@@ -1,16 +1,16 @@
 // update-dashboard.js
 // Reads seo-data-fetched.json and dynamically merges GSC + PageSpeed metrics 
-// into dashboard.html, maintaining realistic UI data for missing cards.
+// and 1-Year Historical Month Data into index.html / dashboard.html
 
 import fs from "fs";
 import path from "path";
 
-const htmlPath = path.resolve(process.argv[2] || "../dashboard.html");
+const htmlPath = path.resolve(process.argv[2] || "../index.html");
 const fetchedPath = path.resolve("./seo-data-fetched.json");
 
 if (!fs.existsSync(htmlPath)) {
   console.error(`❌ HTML file not found: ${htmlPath}`);
-  console.error(`   Usage: node update-dashboard.js path/to/dashboard.html`);
+  console.error(`   Usage: node update-dashboard.js path/to/index.html`);
   process.exit(1);
 }
 if (!fs.existsSync(fetchedPath)) {
@@ -75,6 +75,14 @@ for (const client of clients) {
   if (fetched.gscPos !== undefined) client.gscPos = String(fetched.gscPos);
   if (fetched.gscPosDelta !== undefined) client.gscPosDelta = String(fetched.gscPosDelta);
 
+  // CRITICAL FIX: Merge 1-Year Historical Month Datasets
+  if (fetched.historyMonths) {
+    client.historyMonths = fetched.historyMonths;
+  }
+  if (fetched.months) {
+    client.months = fetched.months;
+  }
+
   // Merge PageSpeed Real Data
   if (fetched.cwv !== undefined) client.cwv = String(fetched.cwv);
   if (fetched.lcp !== undefined) client.lcp = String(fetched.lcp);
@@ -83,6 +91,16 @@ for (const client of clients) {
   if (fetched.inpPct !== undefined) client.inpPct = Number(fetched.inpPct);
   if (fetched.cls !== undefined) client.cls = String(fetched.cls);
   if (fetched.clsPct !== undefined) client.clsPct = Number(fetched.clsPct);
+
+  // Merge GMB Real Data
+  if (fetched.gmbViews !== undefined) client.gmbViews = String(fetched.gmbViews);
+  if (fetched.gmbViewsDelta !== undefined) client.gmbViewsDelta = String(fetched.gmbViewsDelta);
+  if (fetched.gmbRating !== undefined) client.gmbRating = String(fetched.gmbRating);
+  if (fetched.gmbReviews !== undefined) client.gmbReviews = String(fetched.gmbReviews);
+  if (fetched.gmbReviewsDelta !== undefined) client.gmbReviewsDelta = String(fetched.gmbReviewsDelta);
+  if (fetched.gmbActions !== undefined) client.gmbActions = String(fetched.gmbActions);
+  if (fetched.gmbActionsDelta !== undefined) client.gmbActionsDelta = String(fetched.gmbActionsDelta);
+  if (fetched.gmbReviewsList !== undefined) client.gmbReviewsList = fetched.gmbReviewsList;
 
   // Compute or Fallback Values (Prevent `—` Dashes on UI)
   const clicks = parseFloat(client.gscClicks) || 100;
@@ -146,4 +164,4 @@ const newHtml = html.slice(0, arrayStart) + newArrayText + html.slice(endIdx);
 
 fs.writeFileSync(htmlPath, newHtml, "utf-8");
 
-console.log(`✅ Updated ${updatedCount} client(s) in ${htmlPath}`);
+console.log(`✅ Updated ${updatedCount} client(s) with 1-year historical dataset in ${htmlPath}`);

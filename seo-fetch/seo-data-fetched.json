@@ -81,7 +81,7 @@
     "cwv": "WARN",
     "lcp": "5.8s",
     "lcpPct": 50,
-    "inp": "29.5 s",
+    "inp": "27.6 s",
     "inpPct": 90,
     "cls": "0.80",
     "clsPct": 80,
@@ -106,7 +106,7 @@
         "1 week ago"
       ]
     ],
-    "fetchedAt": "2026-08-29T11:55:46.524Z"
+    "fetchedAt": "2026-08-29T12:23:10.043Z"
   },
   "regionsecurity": {
     "gscClicks": "796",
@@ -190,7 +190,7 @@
     "cwv": "WARN",
     "lcp": "3.0s",
     "lcpPct": 50,
-    "inp": "14.5 s",
+    "inp": "14.4 s",
     "inpPct": 90,
     "cls": "0.00",
     "clsPct": 80,
@@ -215,7 +215,7 @@
         "1 week ago"
       ]
     ],
-    "fetchedAt": "2026-08-29T11:56:26.499Z"
+    "fetchedAt": "2026-08-29T12:23:55.475Z"
   },
   "eey": {
     "gscClicks": "0",
@@ -297,9 +297,9 @@
       }
     },
     "cwv": "WARN",
-    "lcp": "28.7 s",
+    "lcp": "28.0 s",
     "lcpPct": 50,
-    "inp": "28.8 s",
+    "inp": "28.1 s",
     "inpPct": 90,
     "cls": "0",
     "clsPct": 80,
@@ -324,7 +324,7 @@
         "1 week ago"
       ]
     ],
-    "fetchedAt": "2026-08-29T11:56:55.609Z"
+    "fetchedAt": "2026-08-29T12:24:29.061Z"
   },
   "yourgynaehealth": {
     "gscClicks": "178",
@@ -406,9 +406,9 @@
       }
     },
     "cwv": "WARN",
-    "lcp": "13.9 s",
+    "lcp": "14.2 s",
     "lcpPct": 50,
-    "inp": "14.2 s",
+    "inp": "14.4 s",
     "inpPct": 90,
     "cls": "0",
     "clsPct": 80,
@@ -433,7 +433,7 @@
         "1 week ago"
       ]
     ],
-    "fetchedAt": "2026-08-29T11:57:36.897Z"
+    "fetchedAt": "2026-08-29T12:25:18.093Z"
   },
   "inrolondon": {
     "gscClicks": "0",
@@ -515,11 +515,11 @@
       }
     },
     "cwv": "WARN",
-    "lcp": "9.7 s",
+    "lcp": "7.7 s",
     "lcpPct": 50,
-    "inp": "10.7 s",
+    "inp": "9.7 s",
     "inpPct": 90,
-    "cls": "0.042",
+    "cls": "0.003",
     "clsPct": 80,
     "gmbViews": "3.8K",
     "gmbViewsDelta": "+15.4%",
@@ -542,6 +542,6 @@
         "1 week ago"
       ]
     ],
-    "fetchedAt": "2026-08-29T11:58:00.625Z"
+    "fetchedAt": "2026-08-29T12:25:42.268Z"
   }
 }
