@@ -1,0 +1,15 @@
+{
+  "name": "seo-dashboard-fetch",
+  "version": "1.0.0",
+  "description": "Fetches real Search Console + PageSpeed data and updates the SEO dashboard HTML",
+  "type": "module",
+  "scripts": {
+    "auth": "node fetch-seo-data.js --auth-only",
+    "fetch": "node fetch-seo-data.js",
+    "update": "node update-dashboard.js"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0",
+    "open": "^10.1.0"
+  }
+}
