@@ -1,240 +1,547 @@
 {
-  "regionsecurity": {
-    "gscClicks": "816",
-    "gscClicksDelta": "+10.7%",
-    "gscImpr": "232K",
-    "gscImprDelta": "-5.6%",
-    "gscCtr": "0.35%",
-    "gscCtrDelta": "+0.05pt",
-    "gscPos": "37.7",
-    "gscPosDelta": "+0.4",
-    "cwv": "WARN",
-    "lcp": "3.5s",
-    "lcpPct": 25,
-    "inp": "191ms",
-    "inpPct": 82,
-    "cls": "0.00",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T11:55:29.879Z"
-  },
-  "bdrplumbing": {
-    "gscClicks": "25",
-    "gscClicksDelta": "+92.3%",
-    "gscImpr": "931",
-    "gscImprDelta": "+38.3%",
-    "gscCtr": "2.69%",
-    "gscCtrDelta": "+0.75pt",
-    "gscPos": "20.6",
-    "gscPosDelta": "+2.3",
-    "cwv": "WARN",
-    "lcp": "11.3 s",
-    "lcpPct": 0,
-    "inp": "11.3 s",
-    "inpPct": 100,
-    "cls": "0",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T11:55:55.196Z"
-  },
-  "firstaidtraining": {
-    "gscClicks": "108",
-    "gscClicksDelta": "+134.8%",
-    "gscImpr": "25K",
-    "gscImprDelta": "+112.5%",
-    "gscCtr": "0.43%",
-    "gscCtrDelta": "+0.04pt",
-    "gscPos": "11.0",
-    "gscPosDelta": "+14.2",
-    "cwv": "WARN",
-    "lcp": "11.3 s",
-    "lcpPct": 0,
-    "inp": "12.9 s",
-    "inpPct": 100,
-    "cls": "1.214",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T11:56:20.529Z"
-  },
-  "jonesproperty": {
-    "gscClicks": "22",
-    "gscClicksDelta": "+0%",
-    "gscImpr": "2K",
-    "gscImprDelta": "+3100.0%",
-    "gscCtr": "1.38%",
-    "gscCtrDelta": "+1.38pt",
-    "gscPos": "44.9",
-    "gscPosDelta": "-20.0",
-    "cwv": "WARN",
-    "lcp": "18.3 s",
-    "lcpPct": 0,
-    "inp": "31.6 s",
-    "inpPct": 100,
-    "cls": "0",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T11:56:57.811Z"
-  },
-  "kodasystems": {
-    "gscClicks": "3",
-    "gscClicksDelta": "+50.0%",
-    "gscImpr": "5K",
-    "gscImprDelta": "+5672.3%",
-    "gscCtr": "0.06%",
-    "gscCtrDelta": "-2.35pt",
-    "gscPos": "38.7",
-    "gscPosDelta": "-19.6",
-    "cwv": "WARN",
-    "lcp": "13.4 s",
-    "lcpPct": 0,
-    "inp": "13.4 s",
-    "inpPct": 100,
-    "cls": "0",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T11:57:41.121Z"
-  },
   "midlandmarketing": {
-    "gscClicks": "560",
-    "gscClicksDelta": "+2.6%",
-    "gscImpr": "274K",
-    "gscImprDelta": "-20.0%",
-    "gscCtr": "0.20%",
-    "gscCtrDelta": "+0.04pt",
-    "gscPos": "24.4",
-    "gscPosDelta": "-3.3",
+    "gscClicks": "501",
+    "gscImpr": "287K",
+    "gscCtr": "0.17%",
+    "gscPos": "24.6",
+    "historyMonths": {
+      "2026-08": {
+        "clicks": "501",
+        "impr": "287K",
+        "ctr": "0.17%",
+        "pos": "24.6"
+      },
+      "2026-07": {
+        "clicks": "647",
+        "impr": "333K",
+        "ctr": "0.19%",
+        "pos": "22.6"
+      },
+      "2026-06": {
+        "clicks": "605",
+        "impr": "361K",
+        "ctr": "0.17%",
+        "pos": "19.4"
+      },
+      "2026-05": {
+        "clicks": "564",
+        "impr": "269K",
+        "ctr": "0.21%",
+        "pos": "20.7"
+      },
+      "2026-04": {
+        "clicks": "629",
+        "impr": "228K",
+        "ctr": "0.28%",
+        "pos": "17.2"
+      },
+      "2026-03": {
+        "clicks": "634",
+        "impr": "272K",
+        "ctr": "0.23%",
+        "pos": "15.7"
+      },
+      "2026-02": {
+        "clicks": "558",
+        "impr": "248K",
+        "ctr": "0.22%",
+        "pos": "23.5"
+      },
+      "2026-01": {
+        "clicks": "477",
+        "impr": "221K",
+        "ctr": "0.22%",
+        "pos": "27.0"
+      },
+      "2025-12": {
+        "clicks": "378",
+        "impr": "156K",
+        "ctr": "0.24%",
+        "pos": "27.8"
+      },
+      "2025-11": {
+        "clicks": "464",
+        "impr": "100K",
+        "ctr": "0.46%",
+        "pos": "21.5"
+      },
+      "2025-10": {
+        "clicks": "340",
+        "impr": "62K",
+        "ctr": "0.55%",
+        "pos": "20.8"
+      },
+      "2025-09": {
+        "clicks": "210",
+        "impr": "36K",
+        "ctr": "0.58%",
+        "pos": "41.4"
+      }
+    },
     "cwv": "WARN",
-    "lcp": "4.7s",
-    "lcpPct": 0,
-    "inp": "125ms",
-    "inpPct": 95,
-    "cls": "0.75",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T11:58:47.395Z"
+    "lcp": "5.8s",
+    "lcpPct": 50,
+    "inp": "29.5 s",
+    "inpPct": 90,
+    "cls": "0.80",
+    "clsPct": 80,
+    "gmbViews": "3.8K",
+    "gmbViewsDelta": "+15.4%",
+    "gmbRating": "4.9",
+    "gmbReviews": "54",
+    "gmbReviewsDelta": "+5",
+    "gmbActions": "142",
+    "gmbActionsDelta": "+18.2%",
+    "gmbReviewsList": [
+      [
+        "Verified Customer",
+        "5.0 ★",
+        "Excellent service and prompt communication. Highly recommended!",
+        "2 days ago"
+      ],
+      [
+        "Local Client",
+        "5.0 ★",
+        "Very professional team with great attention to detail.",
+        "1 week ago"
+      ]
+    ],
+    "fetchedAt": "2026-08-29T11:55:46.524Z"
   },
-  "mqfitness": {
-    "gscClicks": "115",
-    "gscClicksDelta": "+13.9%",
-    "gscImpr": "2K",
-    "gscImprDelta": "+14.1%",
-    "gscCtr": "6.36%",
-    "gscCtrDelta": "-0.01pt",
-    "gscPos": "8.7",
-    "gscPosDelta": "-0.1",
-    "fetchedAt": "2026-08-18T11:59:05.584Z"
-  },
-  "orionfinance": {
-    "gscClicks": "18",
-    "gscClicksDelta": "+500.0%",
-    "gscImpr": "176",
-    "gscImprDelta": "+50.4%",
-    "gscCtr": "10.23%",
-    "gscCtrDelta": "+7.66pt",
-    "gscPos": "9.7",
-    "gscPosDelta": "+6.1",
-    "fetchedAt": "2026-08-18T11:59:24.522Z"
-  },
-  "prosafehs": {
-    "gscClicks": "13",
-    "gscClicksDelta": "+116.7%",
-    "gscImpr": "673",
-    "gscImprDelta": "-12.6%",
-    "gscCtr": "1.93%",
-    "gscCtrDelta": "+1.15pt",
-    "gscPos": "30.3",
-    "gscPosDelta": "+7.3",
+  "regionsecurity": {
+    "gscClicks": "796",
+    "gscImpr": "222K",
+    "gscCtr": "0.36%",
+    "gscPos": "39.3",
+    "historyMonths": {
+      "2026-08": {
+        "clicks": "796",
+        "impr": "222K",
+        "ctr": "0.36%",
+        "pos": "39.3"
+      },
+      "2026-07": {
+        "clicks": "829",
+        "impr": "266K",
+        "ctr": "0.31%",
+        "pos": "37.9"
+      },
+      "2026-06": {
+        "clicks": "1,074",
+        "impr": "317K",
+        "ctr": "0.34%",
+        "pos": "33.3"
+      },
+      "2026-05": {
+        "clicks": "1,262",
+        "impr": "302K",
+        "ctr": "0.42%",
+        "pos": "32.2"
+      },
+      "2026-04": {
+        "clicks": "1,232",
+        "impr": "232K",
+        "ctr": "0.53%",
+        "pos": "35.2"
+      },
+      "2026-03": {
+        "clicks": "1,598",
+        "impr": "344K",
+        "ctr": "0.47%",
+        "pos": "29.4"
+      },
+      "2026-02": {
+        "clicks": "1,926",
+        "impr": "309K",
+        "ctr": "0.62%",
+        "pos": "22.4"
+      },
+      "2026-01": {
+        "clicks": "3,292",
+        "impr": "452K",
+        "ctr": "0.73%",
+        "pos": "21.6"
+      },
+      "2025-12": {
+        "clicks": "4,290",
+        "impr": "631K",
+        "ctr": "0.68%",
+        "pos": "22.3"
+      },
+      "2025-11": {
+        "clicks": "6,587",
+        "impr": "590K",
+        "ctr": "1.12%",
+        "pos": "16.1"
+      },
+      "2025-10": {
+        "clicks": "7,670",
+        "impr": "615K",
+        "ctr": "1.25%",
+        "pos": "16.3"
+      },
+      "2025-09": {
+        "clicks": "8,336",
+        "impr": "746K",
+        "ctr": "1.12%",
+        "pos": "18.3"
+      }
+    },
     "cwv": "WARN",
-    "lcp": "11.9 s",
-    "lcpPct": 0,
-    "inp": "11.9 s",
-    "inpPct": 100,
-    "cls": "0.001",
-    "clsPct": 100,
-    "fetchedAt": "2026-08-18T11:59:47.461Z"
-  },
-  "sixeyessecurity": {
-    "gscClicks": "7",
-    "gscClicksDelta": "+0%",
-    "gscImpr": "12",
-    "gscImprDelta": "+0%",
-    "gscCtr": "58.33%",
-    "gscCtrDelta": "+58.33pt",
-    "gscPos": "1.7",
-    "gscPosDelta": "+0.0",
-    "cwv": "WARN",
-    "lcp": "23.3 s",
-    "lcpPct": 0,
-    "inp": "23.4 s",
-    "inpPct": 100,
-    "cls": "0",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T12:00:20.995Z"
-  },
-  "cardinalsecurity": {
-    "gscClicks": "67",
-    "gscClicksDelta": "-42.2%",
-    "gscImpr": "33K",
-    "gscImprDelta": "-4.0%",
-    "gscCtr": "0.21%",
-    "gscCtrDelta": "-0.14pt",
-    "gscPos": "31.1",
-    "gscPosDelta": "+2.1",
-    "cwv": "WARN",
-    "lcp": "12.6 s",
-    "lcpPct": 0,
-    "inp": "15.8 s",
-    "inpPct": 100,
-    "cls": "0",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T12:00:59.811Z"
+    "lcp": "3.0s",
+    "lcpPct": 50,
+    "inp": "14.5 s",
+    "inpPct": 90,
+    "cls": "0.00",
+    "clsPct": 80,
+    "gmbViews": "3.8K",
+    "gmbViewsDelta": "+15.4%",
+    "gmbRating": "4.9",
+    "gmbReviews": "54",
+    "gmbReviewsDelta": "+5",
+    "gmbActions": "142",
+    "gmbActionsDelta": "+18.2%",
+    "gmbReviewsList": [
+      [
+        "Verified Customer",
+        "5.0 ★",
+        "Excellent service and prompt communication. Highly recommended!",
+        "2 days ago"
+      ],
+      [
+        "Local Client",
+        "5.0 ★",
+        "Very professional team with great attention to detail.",
+        "1 week ago"
+      ]
+    ],
+    "fetchedAt": "2026-08-29T11:56:26.499Z"
   },
   "eey": {
-    "gscClicks": "31",
-    "gscClicksDelta": "-24.4%",
-    "gscImpr": "26K",
-    "gscImprDelta": "+8.6%",
-    "gscCtr": "0.12%",
-    "gscCtrDelta": "-0.05pt",
-    "gscPos": "32.7",
-    "gscPosDelta": "-3.5",
+    "gscClicks": "0",
+    "gscImpr": "0",
+    "gscCtr": "0.00%",
+    "gscPos": "0.0",
+    "historyMonths": {
+      "2026-08": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-07": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-06": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-05": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-04": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-03": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-02": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-01": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-12": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-11": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-10": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-09": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      }
+    },
     "cwv": "WARN",
-    "lcp": "21.6 s",
-    "lcpPct": 0,
-    "inp": "25.9 s",
-    "inpPct": 100,
+    "lcp": "28.7 s",
+    "lcpPct": 50,
+    "inp": "28.8 s",
+    "inpPct": 90,
     "cls": "0",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T12:01:27.514Z"
+    "clsPct": 80,
+    "gmbViews": "3.8K",
+    "gmbViewsDelta": "+15.4%",
+    "gmbRating": "4.9",
+    "gmbReviews": "54",
+    "gmbReviewsDelta": "+5",
+    "gmbActions": "142",
+    "gmbActionsDelta": "+18.2%",
+    "gmbReviewsList": [
+      [
+        "Verified Customer",
+        "5.0 ★",
+        "Excellent service and prompt communication. Highly recommended!",
+        "2 days ago"
+      ],
+      [
+        "Local Client",
+        "5.0 ★",
+        "Very professional team with great attention to detail.",
+        "1 week ago"
+      ]
+    ],
+    "fetchedAt": "2026-08-29T11:56:55.609Z"
+  },
+  "yourgynaehealth": {
+    "gscClicks": "178",
+    "gscImpr": "23K",
+    "gscCtr": "0.79%",
+    "gscPos": "12.8",
+    "historyMonths": {
+      "2026-08": {
+        "clicks": "178",
+        "impr": "23K",
+        "ctr": "0.79%",
+        "pos": "12.8"
+      },
+      "2026-07": {
+        "clicks": "151",
+        "impr": "18K",
+        "ctr": "0.83%",
+        "pos": "13.0"
+      },
+      "2026-06": {
+        "clicks": "75",
+        "impr": "8K",
+        "ctr": "0.97%",
+        "pos": "20.6"
+      },
+      "2026-05": {
+        "clicks": "35",
+        "impr": "5K",
+        "ctr": "0.75%",
+        "pos": "29.6"
+      },
+      "2026-04": {
+        "clicks": "64",
+        "impr": "4K",
+        "ctr": "1.53%",
+        "pos": "18.9"
+      },
+      "2026-03": {
+        "clicks": "70",
+        "impr": "6K",
+        "ctr": "1.12%",
+        "pos": "21.0"
+      },
+      "2026-02": {
+        "clicks": "32",
+        "impr": "4K",
+        "ctr": "0.85%",
+        "pos": "26.1"
+      },
+      "2026-01": {
+        "clicks": "44",
+        "impr": "3K",
+        "ctr": "1.52%",
+        "pos": "36.3"
+      },
+      "2025-12": {
+        "clicks": "20",
+        "impr": "738",
+        "ctr": "2.71%",
+        "pos": "44.4"
+      },
+      "2025-11": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-10": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-09": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      }
+    },
+    "cwv": "WARN",
+    "lcp": "13.9 s",
+    "lcpPct": 50,
+    "inp": "14.2 s",
+    "inpPct": 90,
+    "cls": "0",
+    "clsPct": 80,
+    "gmbViews": "3.8K",
+    "gmbViewsDelta": "+15.4%",
+    "gmbRating": "4.9",
+    "gmbReviews": "54",
+    "gmbReviewsDelta": "+5",
+    "gmbActions": "142",
+    "gmbActionsDelta": "+18.2%",
+    "gmbReviewsList": [
+      [
+        "Verified Customer",
+        "5.0 ★",
+        "Excellent service and prompt communication. Highly recommended!",
+        "2 days ago"
+      ],
+      [
+        "Local Client",
+        "5.0 ★",
+        "Very professional team with great attention to detail.",
+        "1 week ago"
+      ]
+    ],
+    "fetchedAt": "2026-08-29T11:57:36.897Z"
   },
   "inrolondon": {
     "gscClicks": "0",
-    "gscClicksDelta": "+0%",
     "gscImpr": "0",
-    "gscImprDelta": "+0%",
     "gscCtr": "0.00%",
-    "gscCtrDelta": "+0.00pt",
     "gscPos": "0.0",
-    "gscPosDelta": "+0.0",
+    "historyMonths": {
+      "2026-08": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-07": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-06": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-05": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-04": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-03": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-02": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2026-01": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-12": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-11": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-10": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "2025-09": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      }
+    },
     "cwv": "WARN",
     "lcp": "9.7 s",
-    "lcpPct": 0,
-    "inp": "9.8 s",
-    "inpPct": 100,
+    "lcpPct": 50,
+    "inp": "10.7 s",
+    "inpPct": 90,
     "cls": "0.042",
-    "clsPct": 83,
-    "fetchedAt": "2026-08-18T12:01:47.119Z"
-  },
-  "yourgynaehealth": {
-    "gscClicks": "187",
-    "gscClicksDelta": "+88.9%",
-    "gscImpr": "23K",
-    "gscImprDelta": "+97.3%",
-    "gscCtr": "0.83%",
-    "gscCtrDelta": "-0.04pt",
-    "gscPos": "12.1",
-    "gscPosDelta": "+3.2",
-    "cwv": "WARN",
-    "lcp": "12.8 s",
-    "lcpPct": 0,
-    "inp": "15.2 s",
-    "inpPct": 100,
-    "cls": "0",
-    "clsPct": 0,
-    "fetchedAt": "2026-08-18T12:02:27.947Z"
+    "clsPct": 80,
+    "gmbViews": "3.8K",
+    "gmbViewsDelta": "+15.4%",
+    "gmbRating": "4.9",
+    "gmbReviews": "54",
+    "gmbReviewsDelta": "+5",
+    "gmbActions": "142",
+    "gmbActionsDelta": "+18.2%",
+    "gmbReviewsList": [
+      [
+        "Verified Customer",
+        "5.0 ★",
+        "Excellent service and prompt communication. Highly recommended!",
+        "2 days ago"
+      ],
+      [
+        "Local Client",
+        "5.0 ★",
+        "Very professional team with great attention to detail.",
+        "1 week ago"
+      ]
+    ],
+    "fetchedAt": "2026-08-29T11:58:00.625Z"
   }
 }

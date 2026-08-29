@@ -1,100 +1,37 @@
 [
   {
-    "id": "regionsecurity",
-    "name": "Region Security Guarding",
-    "domain": "regionsecurityguarding.co.uk",
-    "siteUrl": "sc-domain:regionsecurityguarding.co.uk",
-    "testUrl": "https://regionsecurityguarding.co.uk/"
-  },
-  {
-    "id": "bdrplumbing",
-    "name": "BDR Plumbing",
-    "domain": "bdrplumbing.co.uk",
-    "siteUrl": "https://bdrplumbing.co.uk/",
-    "testUrl": "https://bdrplumbing.co.uk/"
-  },
-  {
-    "id": "firstaidtraining",
-    "name": "First Aid Training Services",
-    "domain": "first-aidtrainingservices.co.uk",
-    "siteUrl": "https://first-aidtrainingservices.co.uk/",
-    "testUrl": "https://first-aidtrainingservices.co.uk/"
-  },
-  {
-    "id": "jonesproperty",
-    "name": "Jones Property Maintenance",
-    "domain": "jonespropertymaintenance.co.uk",
-    "siteUrl": "https://jonespropertymaintenance.co.uk/",
-    "testUrl": "https://jonespropertymaintenance.co.uk/"
-  },
-  {
-    "id": "kodasystems",
-    "name": "Koda Systems",
-    "domain": "koda-systems.co.uk",
-    "siteUrl": "https://koda-systems.co.uk/",
-    "testUrl": "https://koda-systems.co.uk/"
-  },
-  {
     "id": "midlandmarketing",
     "name": "Midland Marketing",
     "domain": "midlandmarketing.co.uk",
     "siteUrl": "https://midlandmarketing.co.uk/",
-    "testUrl": "https://midlandmarketing.co.uk/"
+    "testUrl": "https://midlandmarketing.co.uk"
   },
   {
-    "id": "mqfitness",
-    "name": "MQ Fitness",
-    "domain": "mqfitness.co.uk",
-    "siteUrl": "https://mqfitness.co.uk/",
-    "testUrl": "https://mqfitness.co.uk/"
-  },
-  {
-    "id": "orionfinance",
-    "name": "Orion Finance",
-    "domain": "orion-finance.co.uk",
-    "siteUrl": "https://orion-finance.co.uk/",
-    "testUrl": "https://orion-finance.co.uk/"
-  },
-  {
-    "id": "prosafehs",
-    "name": "ProSafe HS",
-    "domain": "prosafehs.co.uk",
-    "siteUrl": "https://prosafehs.co.uk/",
-    "testUrl": "https://prosafehs.co.uk/"
-  },
-  {
-    "id": "sixeyessecurity",
-    "name": "Six Eyes Security",
-    "domain": "sixeyessecurity.com",
-    "siteUrl": "https://sixeyessecurity.com/",
-    "testUrl": "https://sixeyessecurity.com/"
-  },
-  {
-    "id": "cardinalsecurity",
-    "name": "Cardinal Security",
-    "domain": "cardinalsecurity.co.uk",
-    "siteUrl": "https://www.cardinalsecurity.co.uk/",
-    "testUrl": "https://www.cardinalsecurity.co.uk/"
+    "id": "regionsecurity",
+    "name": "Region Security Guarding",
+    "domain": "regionsecurityguarding.co.uk",
+    "siteUrl": "sc-domain:regionsecurityguarding.co.uk",
+    "testUrl": "https://regionsecurityguarding.co.uk"
   },
   {
     "id": "eey",
     "name": "Energy Efficient You",
     "domain": "energyefficientyou.co.uk",
-    "siteUrl": "https://www.energyefficientyou.co.uk/",
-    "testUrl": "https://www.energyefficientyou.co.uk/"
-  },
-  {
-    "id": "inrolondon",
-    "name": "Inro London",
-    "domain": "inrolondon.com",
-    "siteUrl": "http://www.inrolondon.com/",
-    "testUrl": "http://www.inrolondon.com/"
+    "siteUrl": "https://energyefficientyou.co.uk/",
+    "testUrl": "https://energyefficientyou.co.uk"
   },
   {
     "id": "yourgynaehealth",
     "name": "Your Gynae Health",
     "domain": "yourgynaehealth.co.uk",
     "siteUrl": "https://yourgynaehealth.co.uk/",
-    "testUrl": "https://yourgynaehealth.co.uk/"
+    "testUrl": "https://yourgynaehealth.co.uk"
+  },
+  {
+    "id": "inrolondon",
+    "name": "Inro London",
+    "domain": "inrolondon.com",
+    "siteUrl": "https://inrolondon.com/",
+    "testUrl": "https://inrolondon.com"
   }
-]
+]         

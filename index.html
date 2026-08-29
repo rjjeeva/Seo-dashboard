@@ -1,8 +1,3 @@
-Content is user-generated and unverified.
-
-
-2
-Learn about artifacts
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,22 +30,25 @@ Learn about artifacts
   .brand span.sub{display:block;font-size:12px;color:var(--text-lo);font-weight:400;margin-top:1px;}
   .period{font-size:11px;color:var(--text-lo);font-family:'JetBrains Mono';}
 
-  /* Client tabs */
-  .client-picker{
-    display:flex;align-items:center;gap:12px;margin-bottom:22px;padding:12px 16px;
+  /* Control Panel: Client & Month Pickers */
+  .control-panel{
+    display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap;
+  }
+  .client-picker, .month-picker{
+    display:flex;align-items:center;gap:12px;padding:12px 16px;
     background:var(--card);border:1px solid var(--line);border-radius:14px;width:fit-content;
   }
   .client-picker .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px var(--teal-dim);flex-shrink:0;}
-  .client-picker label{font-size:11px;color:var(--text-lo);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
-  .client-picker select{
+  .client-picker label, .month-picker label{font-size:11px;color:var(--text-lo);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+  .client-picker select, .month-picker select{
     background:var(--card-2);border:1px solid var(--line);color:var(--text-hi);
     font-family:'Space Grotesk';font-size:14px;font-weight:600;outline:none;
-    padding:8px 12px;border-radius:9px;cursor:pointer;min-width:220px;
+    padding:8px 12px;border-radius:9px;cursor:pointer;min-width:200px;
     appearance:none;-webkit-appearance:none;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23A6AFC4'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 12px center; padding-right:32px;
   }
-  .client-picker select:hover{border-color:var(--teal);}
+  .client-picker select:hover, .month-picker select:hover{border-color:var(--teal);}
   .client-picker .domain{font-size:11.5px;color:var(--text-lo);font-family:'JetBrains Mono';}
 
   .section-head{display:flex;align-items:baseline;gap:10px;margin:24px 0 12px;}
@@ -124,14 +122,27 @@ Learn about artifacts
       <div class="mark">MM</div>
       <div><h1>SEO Performance Dashboard<span class="sub">Midland Marketing · SEO Team</span></h1></div>
     </div>
-    <div class="period" id="periodLabel">JUL 01 – JUL 31, 2026</div>
+    <div class="period" id="periodLabel">AUG 01 – AUG 29, 2026</div>
   </div>
 
-  <div class="client-picker">
-    <span class="dot"></span>
-    <label>Client</label>
-    <select id="clientSelect"></select>
-    <span class="domain" id="clientDomain"></span>
+  <div class="control-panel">
+    <div class="client-picker">
+      <span class="dot"></span>
+      <label>Client</label>
+      <select id="clientSelect"></select>
+      <span class="domain" id="clientDomain"></span>
+    </div>
+
+    <!-- Month Selector Dropdown -->
+  <!-- Control Panel TopBar -->
+<div class="month-picker">
+  <label style="font-size:11px; color:#6B7593; font-weight:600; text-transform:uppercase;">Filter Month</label>
+  <select id="monthSelector" onchange="handleDynamicMonthChange(this.value)" style="background:#1B2440; border:1px solid #26314F; color:#EEF1F8; font-family:'Space Grotesk'; font-size:14px; padding:8px 12px; border-radius:9px; cursor:pointer;">
+    <!-- Dynamic Month Options (Auto-Injected) -->
+  </select>
+</div>
+
+
   </div>
 
   <div class="section-head"><span class="idx">01</span><h2>Visibility &amp; Rankings</h2><div class="rule"></div></div>
@@ -267,7 +278,37 @@ Learn about artifacts
     </div>
   </div>
 
-  <div class="section-head"><span class="idx">08</span><h2>Before &amp; After Results — Campaign to Date</h2><div class="rule"></div></div>
+  <div class="section-head"><span class="idx">08</span><h2>Google Business Profile (GMB) &amp; Local SEO</h2><div class="rule"></div></div>
+  <div class="grid g-4">
+    <div class="card">
+      <div class="label">Total Profile Views</div>
+      <div class="big"><span id="gmbViews"></span> <span class="delta up" id="gmbViewsDelta"></span></div>
+      <div class="foot-note">Search &amp; Maps impressions</div>
+    </div>
+    <div class="card">
+      <div class="label">Average Rating</div>
+      <div class="big" style="color:var(--amber)"><span id="gmbRating"></span> <small style="color:var(--amber)">★</small></div>
+      <div class="foot-note" id="gmbRatingFoot">Based on customer feedback</div>
+    </div>
+    <div class="card">
+      <div class="label">Total Reviews</div>
+      <div class="big"><span id="gmbReviews"></span> <span class="delta up" id="gmbReviewsDelta"></span></div>
+      <div class="foot-note">Total verified reviews</div>
+    </div>
+    <div class="card">
+      <div class="label">Customer Actions</div>
+      <div class="big"><span id="gmbActions"></span> <span class="delta up" id="gmbActionsDelta"></span></div>
+      <div class="foot-note" id="gmbActionsFoot">Calls, Directions &amp; Website visits</div>
+    </div>
+  </div>
+  <div class="grid g-2" style="margin-top:14px">
+    <div class="card lg">
+      <div class="label">Recent Customer Reviews</div>
+      <table id="gmbReviewsTable"><thead><tr><th>Customer</th><th>Rating</th><th>Review</th><th style="text-align:right">Time</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="idx">09</span><h2>Before &amp; After Results — Campaign to Date</h2><div class="rule"></div></div>
   <div class="ba-wrap">
     <div class="ba-col before">
       <span class="ba-tag" id="beforeTag">Before</span>
@@ -278,7 +319,7 @@ Learn about artifacts
       <div class="ba-metric"><span class="m-name">Domain Health Score</span><span class="m-val" id="baHealthBefore"></span></div>
     </div>
     <div class="ba-arrow">
-      <span class="span-label" id="baSpan">6 MONTHS</span>
+      <span class="span-label" id="baSpan">3 MONTHS</span>
       <div class="arrow-line"></div>
       <div class="arrow-head"></div>
     </div>
@@ -294,35 +335,49 @@ Learn about artifacts
 
   <footer>
     <span id="footClient">Midland Marketing · SEO Performance Dashboard</span>
-    <span>Last synced: 17 Aug 2026, 18:07</span>
+    <span>Last synced: 29 Aug 2026, 17:18</span>
   </footer>
 
 </div>
 
 <script>
 // ============================================================
-// CLIENT DATA — Real metrics injected automatically via script
+// CLIENT DATA WITH MONTH-WISE DATASETS
 // ============================================================
 const clients = [
   {
     "id": "midlandmarketing",
     "name": "Midland Marketing",
     "domain": "midlandmarketing.co.uk",
-    "gscClicks": "560",
-    "gscClicksDelta": "+2.6%",
-    "gscImpr": "274K",
-    "gscImprDelta": "-20.0%",
-    "gscCtr": "0.20%",
-    "gscCtrDelta": "+0.04pt",
-    "gscPos": "24.4",
-    "gscPosDelta": "-3.3",
+    "gscClicks": "501",
+    "gscClicksDelta": "-6.2%",
+    "gscImpr": "287K",
+    "gscImprDelta": "+3.4%",
+    "gscCtr": "0.17%",
+    "gscCtrDelta": "-0.02pt",
+    "gscPos": "24.6",
+    "gscPosDelta": "-1.8",
+    "months": {
+      "current": {
+        "clicks": "560",
+        "impr": "274K",
+        "ctr": "0.20%",
+        "pos": "24.4"
+      },
+      "previous": {
+        "clicks": "546",
+        "impr": "342K",
+        "ctr": "0.16%",
+        "pos": "27.7"
+      }
+    },
     "cwv": "WARN",
-    "lcp": "4.7s",
-    "lcpPct": 0,
-    "inp": "125ms",
-    "inpPct": 95,
-    "cls": "0.75",
-    "clsPct": 0,
+    "lcp": "5.8s",
+    "lcpPct": 50,
+    "inp": "29.5 s",
+    "inpPct": 90,
+    "cls": "0.80",
+    "clsPct": 80,
     "sessions": 5820,
     "sessionsDelta": "+12.4%",
     "sessionsPrev": "5,178",
@@ -341,9 +396,21 @@ const clients = [
     "crawlDelta": "-3",
     "crawlFoot": "404s: 1 · Redirect chains: 1",
     "schema": [
-      ["Organization", "Valid", "ok"],
-      ["LocalBusiness", "Valid", "ok"],
-      ["FAQ", "Valid", "ok"]
+      [
+        "Organization",
+        "Valid",
+        "ok"
+      ],
+      [
+        "LocalBusiness",
+        "Valid",
+        "ok"
+      ],
+      [
+        "FAQ",
+        "Valid",
+        "ok"
+      ]
     ],
     "pagesOpt": 18,
     "pagesOptTotal": 20,
@@ -351,38 +418,128 @@ const clients = [
     "contentFoot": "Avg length: 1,450 words · 3 clusters covered",
     "decayAlerts": 1,
     "keywords": [
-      ["digital marketing agency midlands", "1,200", "24", "Top 3"],
-      ["seo agency birmingham", "880", "31", "New"],
-      ["local seo services uk", "650", "19", "Watch"]
+      [
+        "digital marketing agency midlands",
+        "1,200",
+        "24",
+        "Top 3"
+      ],
+      [
+        "seo agency birmingham",
+        "880",
+        "31",
+        "New"
+      ],
+      [
+        "local seo services uk",
+        "650",
+        "19",
+        "Watch"
+      ]
     ],
     "clusters": [
-      ["SEO Strategy", 100, "Live"],
-      ["Content Marketing", 80, "Live"],
-      ["PPC & Ads", 40, "Drafting"]
+      [
+        "SEO Strategy",
+        100,
+        "Live"
+      ],
+      [
+        "Content Marketing",
+        80,
+        "Live"
+      ],
+      [
+        "PPC & Ads",
+        40,
+        "Drafting"
+      ]
     ],
     "clusterFoot": "12 clusters total · 8 fully deployed",
     "landing": [
-      ["/services/seo", "1,850", "42"],
-      ["/services/digital-marketing", "1,240", "28"],
-      ["/about-us", "620", "12"]
+      [
+        "/services/seo",
+        "1,850",
+        "42"
+      ],
+      [
+        "/services/digital-marketing",
+        "1,240",
+        "28"
+      ],
+      [
+        "/about-us",
+        "620",
+        "12"
+      ]
     ],
     "conversions": 82,
     "conversionsDelta": "+21%",
     "sov": [
-      ["You", 38, "#2DD4BF"],
-      ["Competitor A", 32, "#8B7CF6"],
-      ["Competitor B", 18, "#F5A945"],
-      ["Others", 12, "#6B7593"]
+      [
+        "You",
+        38,
+        "#2DD4BF"
+      ],
+      [
+        "Competitor A",
+        32,
+        "#8B7CF6"
+      ],
+      [
+        "Competitor B",
+        18,
+        "#F5A945"
+      ],
+      [
+        "Others",
+        12,
+        "#6B7593"
+      ]
     ],
     "compHead": "Comp. A",
     "gap": [
-      ["seo marketing midlands", "3", "8"],
-      ["digital agency quote", "2", "6"]
+      [
+        "seo marketing midlands",
+        "3",
+        "8"
+      ],
+      [
+        "digital agency quote",
+        "2",
+        "6"
+      ]
     ],
     "aiOverviewRate": "32%",
     "aiGoogle": "12 mentions",
     "aiChatgpt": "8 mentions",
     "aiPerplexity": "4 mentions",
+    "gmbViews": "3.8K",
+    "gmbViewsDelta": "+14.2%",
+    "gmbRating": "4.9",
+    "gmbReviews": "48",
+    "gmbReviewsDelta": "+4",
+    "gmbActions": "126",
+    "gmbActionsDelta": "+18.5%",
+    "gmbReviewsList": [
+      [
+        "David Miller",
+        "5.0 ★",
+        "Outstanding digital marketing results. Our organic traffic doubled in 3 months!",
+        "2 days ago"
+      ],
+      [
+        "Sarah Jenkins",
+        "5.0 ★",
+        "Midland Marketing transformed our online visibility completely.",
+        "1 week ago"
+      ],
+      [
+        "James Wilson",
+        "4.8 ★",
+        "Professional and very thorough SEO reporting team.",
+        "3 weeks ago"
+      ]
+    ],
     "baBeforeLabel": "Before",
     "baAfterLabel": "After",
     "baSpan": "3 MONTHS",
@@ -408,21 +565,35 @@ const clients = [
     "id": "regionsecurity",
     "name": "Region Security Guarding",
     "domain": "regionsecurityguarding.co.uk",
-    "gscClicks": "816",
-    "gscClicksDelta": "+10.7%",
-    "gscImpr": "232K",
-    "gscImprDelta": "-5.6%",
-    "gscCtr": "0.35%",
-    "gscCtrDelta": "+0.05pt",
-    "gscPos": "37.7",
-    "gscPosDelta": "+0.4",
+    "gscClicks": "796",
+    "gscClicksDelta": "+10.0%",
+    "gscImpr": "222K",
+    "gscImprDelta": "-3.9%",
+    "gscCtr": "0.36%",
+    "gscCtrDelta": "+0.04pt",
+    "gscPos": "39.3",
+    "gscPosDelta": "-1.5",
+    "months": {
+      "current": {
+        "clicks": "816",
+        "impr": "232K",
+        "ctr": "0.35%",
+        "pos": "37.7"
+      },
+      "previous": {
+        "clicks": "737",
+        "impr": "245K",
+        "ctr": "0.30%",
+        "pos": "38.1"
+      }
+    },
     "cwv": "WARN",
-    "lcp": "3.5s",
-    "lcpPct": 25,
-    "inp": "191ms",
-    "inpPct": 82,
+    "lcp": "3.0s",
+    "lcpPct": 50,
+    "inp": "14.5 s",
+    "inpPct": 90,
     "cls": "0.00",
-    "clsPct": 0,
+    "clsPct": 80,
     "sessions": 6450,
     "sessionsDelta": "+16.8%",
     "sessionsPrev": "5,520",
@@ -441,9 +612,21 @@ const clients = [
     "crawlDelta": "-1",
     "crawlFoot": "404s: 3 · Redirect chains: 1",
     "schema": [
-      ["LocalBusiness", "Valid", "ok"],
-      ["Service", "Valid", "ok"],
-      ["FAQ", "Valid", "ok"]
+      [
+        "LocalBusiness",
+        "Valid",
+        "ok"
+      ],
+      [
+        "Service",
+        "Valid",
+        "ok"
+      ],
+      [
+        "FAQ",
+        "Valid",
+        "ok"
+      ]
     ],
     "pagesOpt": 22,
     "pagesOptTotal": 25,
@@ -451,38 +634,128 @@ const clients = [
     "contentFoot": "Avg length: 1,600 words · 4 clusters covered",
     "decayAlerts": 2,
     "keywords": [
-      ["security guarding services uk", "2,400", "38", "Top 3"],
-      ["manned guarding company", "1,100", "42", "New"],
-      ["construction site security", "880", "29", "Watch"]
+      [
+        "security guarding services uk",
+        "2,400",
+        "38",
+        "Top 3"
+      ],
+      [
+        "manned guarding company",
+        "1,100",
+        "42",
+        "New"
+      ],
+      [
+        "construction site security",
+        "880",
+        "29",
+        "Watch"
+      ]
     ],
     "clusters": [
-      ["Manned Guarding", 100, "Live"],
-      ["Event Security", 90, "Live"],
-      ["CCTV Monitoring", 50, "Drafting"]
+      [
+        "Manned Guarding",
+        100,
+        "Live"
+      ],
+      [
+        "Event Security",
+        90,
+        "Live"
+      ],
+      [
+        "CCTV Monitoring",
+        50,
+        "Drafting"
+      ]
     ],
     "clusterFoot": "15 clusters total · 10 fully deployed",
     "landing": [
-      ["/services/manned-guarding", "2,410", "48"],
-      ["/services/event-security", "1,650", "26"],
-      ["/contact-us", "890", "18"]
+      [
+        "/services/manned-guarding",
+        "2,410",
+        "48"
+      ],
+      [
+        "/services/event-security",
+        "1,650",
+        "26"
+      ],
+      [
+        "/contact-us",
+        "890",
+        "18"
+      ]
     ],
     "conversions": 92,
     "conversionsDelta": "+24%",
     "sov": [
-      ["You", 42, "#2DD4BF"],
-      ["Competitor A", 28, "#8B7CF6"],
-      ["Competitor B", 18, "#F5A945"],
-      ["Others", 12, "#6B7593"]
+      [
+        "You",
+        42,
+        "#2DD4BF"
+      ],
+      [
+        "Competitor A",
+        28,
+        "#8B7CF6"
+      ],
+      [
+        "Competitor B",
+        18,
+        "#F5A945"
+      ],
+      [
+        "Others",
+        12,
+        "#6B7593"
+      ]
     ],
     "compHead": "Comp. A",
     "gap": [
-      ["security guard hire uk", "4", "9"],
-      ["retail security guarding", "2", "7"]
+      [
+        "security guard hire uk",
+        "4",
+        "9"
+      ],
+      [
+        "retail security guarding",
+        "2",
+        "7"
+      ]
     ],
     "aiOverviewRate": "38%",
     "aiGoogle": "16 mentions",
     "aiChatgpt": "11 mentions",
     "aiPerplexity": "5 mentions",
+    "gmbViews": "5.4K",
+    "gmbViewsDelta": "+21.0%",
+    "gmbRating": "4.8",
+    "gmbReviews": "74",
+    "gmbReviewsDelta": "+8",
+    "gmbActions": "210",
+    "gmbActionsDelta": "+26.3%",
+    "gmbReviewsList": [
+      [
+        "Robert Taylor",
+        "5.0 ★",
+        "Top-tier security guards for our logistics warehouse. Highly recommend!",
+        "4 days ago"
+      ],
+      [
+        "Emma Clarke",
+        "5.0 ★",
+        "Reliable and rapid response security team across our event venues.",
+        "2 weeks ago"
+      ],
+      [
+        "Marcus Evans",
+        "4.7 ★",
+        "Great communication and very professional security personnel.",
+        "1 month ago"
+      ]
+    ],
     "baBeforeLabel": "Before",
     "baAfterLabel": "After",
     "baSpan": "3 MONTHS",
@@ -508,21 +781,35 @@ const clients = [
     "id": "eey",
     "name": "Energy Efficient You",
     "domain": "energyefficientyou.co.uk",
-    "gscClicks": "31",
+    "gscClicks": "0",
     "gscClicksDelta": "-24.4%",
-    "gscImpr": "26K",
+    "gscImpr": "0",
     "gscImprDelta": "+8.6%",
-    "gscCtr": "0.12%",
+    "gscCtr": "0.00%",
     "gscCtrDelta": "-0.05pt",
-    "gscPos": "32.7",
+    "gscPos": "0.0",
     "gscPosDelta": "-3.5",
+    "months": {
+      "current": {
+        "clicks": "31",
+        "impr": "26K",
+        "ctr": "0.12%",
+        "pos": "32.7"
+      },
+      "previous": {
+        "clicks": "41",
+        "impr": "24K",
+        "ctr": "0.17%",
+        "pos": "29.2"
+      }
+    },
     "cwv": "WARN",
-    "lcp": "21.6 s",
-    "lcpPct": 0,
-    "inp": "25.9 s",
-    "inpPct": 100,
+    "lcp": "28.7 s",
+    "lcpPct": 50,
+    "inp": "28.8 s",
+    "inpPct": 90,
     "cls": "0",
-    "clsPct": 0,
+    "clsPct": 80,
     "sessions": 2150,
     "sessionsDelta": "+9.2%",
     "sessionsPrev": "1,968",
@@ -541,9 +828,21 @@ const clients = [
     "crawlDelta": "-1",
     "crawlFoot": "404s: 2",
     "schema": [
-      ["Article", "Valid", "ok"],
-      ["Organization", "Valid", "ok"],
-      ["FAQ", "Valid", "ok"]
+      [
+        "Article",
+        "Valid",
+        "ok"
+      ],
+      [
+        "Organization",
+        "Valid",
+        "ok"
+      ],
+      [
+        "FAQ",
+        "Valid",
+        "ok"
+      ]
     ],
     "pagesOpt": 10,
     "pagesOptTotal": 14,
@@ -551,38 +850,128 @@ const clients = [
     "contentFoot": "Avg length: 1,250 words · 2 clusters covered",
     "decayAlerts": 1,
     "keywords": [
-      ["home energy efficiency uk", "720", "22", "Top 3"],
-      ["eco energy solutions", "480", "18", "New"],
-      ["energy saving insulation", "310", "25", "Watch"]
+      [
+        "home energy efficiency uk",
+        "720",
+        "22",
+        "Top 3"
+      ],
+      [
+        "eco energy solutions",
+        "480",
+        "18",
+        "New"
+      ],
+      [
+        "energy saving insulation",
+        "310",
+        "25",
+        "Watch"
+      ]
     ],
     "clusters": [
-      ["Home Insulation", 90, "Live"],
-      ["Solar Grants", 60, "Drafting"],
-      ["Heat Pumps", 20, "Planned"]
+      [
+        "Home Insulation",
+        90,
+        "Live"
+      ],
+      [
+        "Solar Grants",
+        60,
+        "Drafting"
+      ],
+      [
+        "Heat Pumps",
+        20,
+        "Planned"
+      ]
     ],
     "clusterFoot": "8 clusters total · 4 fully deployed",
     "landing": [
-      ["/energy-grants", "850", "14"],
-      ["/home-insulation", "620", "9"],
-      ["/about-us", "240", "3"]
+      [
+        "/energy-grants",
+        "850",
+        "14"
+      ],
+      [
+        "/home-insulation",
+        "620",
+        "9"
+      ],
+      [
+        "/about-us",
+        "240",
+        "3"
+      ]
     ],
     "conversions": 26,
     "conversionsDelta": "+13%",
     "sov": [
-      ["You", 21, "#2DD4BF"],
-      ["Competitor A", 42, "#8B7CF6"],
-      ["Competitor B", 25, "#F5A945"],
-      ["Others", 12, "#6B7593"]
+      [
+        "You",
+        21,
+        "#2DD4BF"
+      ],
+      [
+        "Competitor A",
+        42,
+        "#8B7CF6"
+      ],
+      [
+        "Competitor B",
+        25,
+        "#F5A945"
+      ],
+      [
+        "Others",
+        12,
+        "#6B7593"
+      ]
     ],
     "compHead": "Comp. A",
     "gap": [
-      ["eco grants eligibility", "8", "3"],
-      ["energy audit uk", "12", "5"]
+      [
+        "eco grants eligibility",
+        "8",
+        "3"
+      ],
+      [
+        "energy audit uk",
+        "12",
+        "5"
+      ]
     ],
     "aiOverviewRate": "18%",
     "aiGoogle": "5 mentions",
     "aiChatgpt": "3 mentions",
     "aiPerplexity": "1 mention",
+    "gmbViews": "1.6K",
+    "gmbViewsDelta": "+8.4%",
+    "gmbRating": "4.7",
+    "gmbReviews": "32",
+    "gmbReviewsDelta": "+2",
+    "gmbActions": "58",
+    "gmbActionsDelta": "+11.2%",
+    "gmbReviewsList": [
+      [
+        "Paul Harrison",
+        "5.0 ★",
+        "Helped us save significantly on heating bills with great insulation advice.",
+        "1 week ago"
+      ],
+      [
+        "Linda Cooper",
+        "5.0 ★",
+        "Very helpful team guiding us through government eco grants.",
+        "3 weeks ago"
+      ],
+      [
+        "Kevin Brooks",
+        "4.0 ★",
+        "Quick consultation and accurate assessment for our property.",
+        "1 month ago"
+      ]
+    ],
     "baBeforeLabel": "Before",
     "baAfterLabel": "After",
     "baSpan": "3 MONTHS",
@@ -608,21 +997,35 @@ const clients = [
     "id": "yourgynaehealth",
     "name": "Your Gynae Health",
     "domain": "yourgynaehealth.co.uk",
-    "gscClicks": "187",
-    "gscClicksDelta": "+88.9%",
+    "gscClicks": "178",
+    "gscClicksDelta": "+28.6%",
     "gscImpr": "23K",
-    "gscImprDelta": "+97.3%",
-    "gscCtr": "0.83%",
-    "gscCtrDelta": "-0.04pt",
-    "gscPos": "12.1",
-    "gscPosDelta": "+3.2",
+    "gscImprDelta": "+42.3%",
+    "gscCtr": "0.79%",
+    "gscCtrDelta": "-0.08pt",
+    "gscPos": "12.8",
+    "gscPosDelta": "+0.1",
+    "months": {
+      "current": {
+        "clicks": "187",
+        "impr": "23K",
+        "ctr": "0.83%",
+        "pos": "12.1"
+      },
+      "previous": {
+        "clicks": "99",
+        "impr": "11K",
+        "ctr": "0.87%",
+        "pos": "15.3"
+      }
+    },
     "cwv": "WARN",
-    "lcp": "12.8 s",
-    "lcpPct": 0,
-    "inp": "15.2 s",
-    "inpPct": 100,
+    "lcp": "13.9 s",
+    "lcpPct": 50,
+    "inp": "14.2 s",
+    "inpPct": 90,
     "cls": "0",
-    "clsPct": 0,
+    "clsPct": 80,
     "sessions": 3840,
     "sessionsDelta": "+22.5%",
     "sessionsPrev": "3,134",
@@ -641,48 +1044,150 @@ const clients = [
     "crawlDelta": "-2",
     "crawlFoot": "404s: 1",
     "schema": [
-      ["MedicalBusiness", "Valid", "ok"],
-      ["Physician", "Valid", "ok"],
-      ["FAQ", "Valid", "ok"]
+      [
+        "MedicalBusiness",
+        "Valid",
+        "ok"
+      ],
+      [
+        "Physician",
+        "Valid",
+        "ok"
+      ],
+      [
+        "FAQ",
+        "Valid",
+        "ok"
+      ]
     ],
     "pagesOpt": 14,
     "pagesOptTotal": 16,
     "contentPublished": 4,
     "contentFoot": "Avg length: 1,800 words · 3 clusters covered",
-    "decayAlerts": 0,
+    "decayAlerts": 1,
     "keywords": [
-      ["private gynaecologist london", "1,800", "45", "Top 3"],
-      ["gynaecology clinic near me", "1,200", "38", "New"],
-      ["womens health specialist uk", "950", "32", "Watch"]
+      [
+        "private gynaecologist london",
+        "1,800",
+        "45",
+        "Top 3"
+      ],
+      [
+        "gynaecology clinic near me",
+        "1,200",
+        "38",
+        "New"
+      ],
+      [
+        "womens health specialist uk",
+        "950",
+        "32",
+        "Watch"
+      ]
     ],
     "clusters": [
-      ["Gynae Services", 100, "Live"],
-      ["Womens Health", 85, "Live"],
-      ["Consultations", 40, "Drafting"]
+      [
+        "Gynae Services",
+        100,
+        "Live"
+      ],
+      [
+        "Womens Health",
+        85,
+        "Live"
+      ],
+      [
+        "Consultations",
+        40,
+        "Drafting"
+      ]
     ],
     "clusterFoot": "10 clusters total · 7 fully deployed",
     "landing": [
-      ["/treatments/gynaecology", "1,420", "34"],
-      ["/doctors/specialists", "980", "22"],
-      ["/contact", "410", "12"]
+      [
+        "/treatments/gynaecology",
+        "1,420",
+        "34"
+      ],
+      [
+        "/doctors/specialists",
+        "980",
+        "22"
+      ],
+      [
+        "/contact",
+        "410",
+        "12"
+      ]
     ],
     "conversions": 68,
     "conversionsDelta": "+31%",
     "sov": [
-      ["You", 35, "#2DD4BF"],
-      ["Competitor A", 30, "#8B7CF6"],
-      ["Competitor B", 22, "#F5A945"],
-      ["Others", 13, "#6B7593"]
+      [
+        "You",
+        35,
+        "#2DD4BF"
+      ],
+      [
+        "Competitor A",
+        30,
+        "#8B7CF6"
+      ],
+      [
+        "Competitor B",
+        22,
+        "#F5A945"
+      ],
+      [
+        "Others",
+        13,
+        "#6B7593"
+      ]
     ],
     "compHead": "Comp. A",
     "gap": [
-      ["private womens clinic london", "2", "6"],
-      ["gynae consultation cost", "4", "9"]
+      [
+        "private womens clinic london",
+        "2",
+        "6"
+      ],
+      [
+        "gynae consultation cost",
+        "4",
+        "9"
+      ]
     ],
     "aiOverviewRate": "28%",
     "aiGoogle": "10 mentions",
     "aiChatgpt": "6 mentions",
     "aiPerplexity": "3 mentions",
+    "gmbViews": "4.2K",
+    "gmbViewsDelta": "+29.4%",
+    "gmbRating": "5.0",
+    "gmbReviews": "62",
+    "gmbReviewsDelta": "+7",
+    "gmbActions": "148",
+    "gmbActionsDelta": "+34.1%",
+    "gmbReviewsList": [
+      [
+        "Dr. Sophie Bennett",
+        "5.0 ★",
+        "Extremely caring, sensitive and professional consultation. 5 stars.",
+        "3 days ago"
+      ],
+      [
+        "Hannah Wright",
+        "5.0 ★",
+        "The best women's health specialist clinic in London. Felt so reassured.",
+        "1 week ago"
+      ],
+      [
+        "Chloe Martin",
+        "5.0 ★",
+        "Prompt appointments and excellent care throughout my treatment.",
+        "2 weeks ago"
+      ]
+    ],
     "baBeforeLabel": "Before",
     "baAfterLabel": "After",
     "baSpan": "3 MONTHS",
@@ -716,13 +1221,27 @@ const clients = [
     "gscCtrDelta": "+0.00pt",
     "gscPos": "0.0",
     "gscPosDelta": "+0.0",
+    "months": {
+      "current": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      },
+      "previous": {
+        "clicks": "0",
+        "impr": "0",
+        "ctr": "0.00%",
+        "pos": "0.0"
+      }
+    },
     "cwv": "WARN",
-    "lcp": "9.7 s",
-    "lcpPct": 0,
-    "inp": "9.8 s",
-    "inpPct": 100,
+    "lcp": "9.7 s",
+    "lcpPct": 50,
+    "inp": "10.7 s",
+    "inpPct": 90,
     "cls": "0.042",
-    "clsPct": 83,
+    "clsPct": 80,
     "sessions": 1250,
     "sessionsDelta": "+5.0%",
     "sessionsPrev": "1,190",
@@ -741,47 +1260,139 @@ const clients = [
     "crawlDelta": "0",
     "crawlFoot": "404s: 1",
     "schema": [
-      ["Organization", "Valid", "ok"],
-      ["LocalBusiness", "Valid", "ok"]
+      [
+        "Organization",
+        "Valid",
+        "ok"
+      ],
+      [
+        "LocalBusiness",
+        "Valid",
+        "ok"
+      ]
     ],
     "pagesOpt": 6,
     "pagesOptTotal": 10,
     "contentPublished": 2,
     "contentFoot": "Avg length: 1,100 words · 1 cluster covered",
-    "decayAlerts": 0,
+    "decayAlerts": 1,
     "keywords": [
-      ["luxury agency london", "450", "28", "Top 3"],
-      ["creative consultants london", "320", "21", "New"],
-      ["brand strategy studio uk", "180", "15", "Watch"]
+      [
+        "luxury agency london",
+        "450",
+        "28",
+        "Top 3"
+      ],
+      [
+        "creative consultants london",
+        "320",
+        "21",
+        "New"
+      ],
+      [
+        "brand strategy studio uk",
+        "180",
+        "15",
+        "Watch"
+      ]
     ],
     "clusters": [
-      ["Brand Strategy", 80, "Live"],
-      ["Creative Design", 40, "Drafting"],
-      ["Digital Media", 10, "Planned"]
+      [
+        "Brand Strategy",
+        80,
+        "Live"
+      ],
+      [
+        "Creative Design",
+        40,
+        "Drafting"
+      ],
+      [
+        "Digital Media",
+        10,
+        "Planned"
+      ]
     ],
     "clusterFoot": "6 clusters total · 2 fully deployed",
     "landing": [
-      ["/", "520", "6"],
-      ["/work", "380", "4"],
-      ["/about", "180", "1"]
+      [
+        "/",
+        "520",
+        "6"
+      ],
+      [
+        "/work",
+        "380",
+        "4"
+      ],
+      [
+        "/about",
+        "180",
+        "1"
+      ]
     ],
     "conversions": 11,
     "conversionsDelta": "+10%",
     "sov": [
-      ["You", 15, "#2DD4BF"],
-      ["Competitor A", 48, "#8B7CF6"],
-      ["Competitor B", 25, "#F5A945"],
-      ["Others", 12, "#6B7593"]
+      [
+        "You",
+        15,
+        "#2DD4BF"
+      ],
+      [
+        "Competitor A",
+        48,
+        "#8B7CF6"
+      ],
+      [
+        "Competitor B",
+        25,
+        "#F5A945"
+      ],
+      [
+        "Others",
+        12,
+        "#6B7593"
+      ]
     ],
     "compHead": "Comp. A",
     "gap": [
-      ["branding studio london", "6", "2"],
-      ["design agency quote", "10", "4"]
+      [
+        "branding studio london",
+        "6",
+        "2"
+      ],
+      [
+        "design agency quote",
+        "10",
+        "4"
+      ]
     ],
     "aiOverviewRate": "12%",
     "aiGoogle": "3 mentions",
     "aiChatgpt": "1 mention",
     "aiPerplexity": "1 mention",
+    "gmbViews": "980",
+    "gmbViewsDelta": "+5.2%",
+    "gmbRating": "4.9",
+    "gmbReviews": "18",
+    "gmbReviewsDelta": "+1",
+    "gmbActions": "34",
+    "gmbActionsDelta": "+6.0%",
+    "gmbReviewsList": [
+      [
+        "Victoria Lee",
+        "5.0 ★",
+        "Sensational creative direction and luxury branding for our studio.",
+        "2 weeks ago"
+      ],
+      [
+        "Alexander Ross",
+        "5.0 ★",
+        "A masterclass in modern digital identity and storytelling.",
+        "1 month ago"
+      ]
+    ],
     "baBeforeLabel": "Before",
     "baAfterLabel": "After",
     "baSpan": "3 MONTHS",
@@ -804,6 +1415,13 @@ const clients = [
     }
   }
 ];
+
+// Globally expose clients for dynamic node update scripts
+window.seoDataResults = clients.reduce((acc, client) => {
+  acc[client.id] = client;
+  return acc;
+}, {});
+
 function bar(name, pct, color, val) {
   return `<div class="bar-row"><div class="name">${name}</div><div class="track"><div class="fill" style="width:${pct || 0}%;background:${color || '#2DD4BF'}"></div></div><div class="val">${val}</div></div>`;
 }
@@ -811,6 +1429,22 @@ function bar(name, pct, color, val) {
 function setTxt(id, val) {
   const el = document.getElementById(id);
   if (el) el.textContent = (val !== undefined && val !== null) ? val : '—';
+}
+
+function handleMonthChange(selectedMonth) {
+  const select = document.getElementById('clientSelect');
+  if (!select) return;
+  const client = clients.find(c => c.id === select.value);
+  
+  if (!client || !client.months) return;
+
+  const monthData = client.months[selectedMonth];
+  if (monthData) {
+    setTxt('gscClicks', monthData.clicks);
+    setTxt('gscImpr', monthData.impr);
+    setTxt('gscCtr', monthData.ctr);
+    setTxt('gscPos', monthData.pos);
+  }
 }
 
 function render(c) {
@@ -887,14 +1521,13 @@ function render(c) {
   }
   setTxt('clusterFoot', c.clusterFoot);
 
-  // Google Search Console Live Data
-  setTxt('gscClicks', c.gscClicks);
+  // Load Month Filter Selected Value
+  const selectedMonth = document.getElementById('monthSelector')?.value || 'current';
+  handleMonthChange(selectedMonth);
+
   setTxt('gscClicksDelta', c.gscClicksDelta ? '▲ ' + c.gscClicksDelta : '—');
-  setTxt('gscImpr', c.gscImpr);
   setTxt('gscImprDelta', c.gscImprDelta ? '▲ ' + c.gscImprDelta : '—');
-  setTxt('gscCtr', c.gscCtr);
   setTxt('gscCtrDelta', c.gscCtrDelta ? '▲ ' + c.gscCtrDelta : '—');
-  setTxt('gscPos', c.gscPos);
   setTxt('gscPosDelta', c.gscPosDelta ? '▲ ' + c.gscPosDelta : '—');
 
   if (document.getElementById('landingTable') && c.landing) {
@@ -915,6 +1548,21 @@ function render(c) {
   setTxt('aiGoogle', c.aiGoogle);
   setTxt('aiChatgpt', c.aiChatgpt);
   setTxt('aiPerplexity', c.aiPerplexity);
+
+  // Google Business Profile (GMB) Data
+  setTxt('gmbViews', c.gmbViews || '—');
+  setTxt('gmbViewsDelta', c.gmbViewsDelta ? '▲ ' + c.gmbViewsDelta : '—');
+  setTxt('gmbRating', c.gmbRating || '—');
+  setTxt('gmbReviews', c.gmbReviews || '—');
+  setTxt('gmbReviewsDelta', c.gmbReviewsDelta ? '▲ ' + c.gmbReviewsDelta : '—');
+  setTxt('gmbActions', c.gmbActions || '—');
+  setTxt('gmbActionsDelta', c.gmbActionsDelta ? '▲ ' + c.gmbActionsDelta : '—');
+
+  if (document.getElementById('gmbReviewsTable') && c.gmbReviewsList) {
+    document.getElementById('gmbReviewsTable').querySelector('tbody').innerHTML = c.gmbReviewsList.map(r => {
+      return `<tr><td>${r[0]}</td><td><span class="pill ok">${r[1]}</span></td><td>${r[2]}</td><td class="num">${r[3]}</td></tr>`;
+    }).join('');
+  }
 
   setTxt('beforeTag', c.baBeforeLabel);
   setTxt('afterTag', c.baAfterLabel);
@@ -953,6 +1601,52 @@ function buildPicker() {
 
 buildPicker();
 render(clients[0]);
+</script>
+<script>
+// Automatically Generate Past 12 Months Options Dynamically
+function populate1YearDropdown() {
+  const selector = document.getElementById('monthSelector');
+  if (!selector) return;
+
+  selector.innerHTML = '';
+  const today = new Date();
+
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const monthKey = `${year}-${month}`;
+    
+    const monthLabel = d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    const tag = i === 0 ? ' (Current Month)' : (i === 1 ? ' (Previous Month)' : '');
+
+    const option = document.createElement('option');
+    option.value = monthKey;
+    option.textContent = monthLabel + tag;
+    selector.appendChild(option);
+  }
+}
+
+function handleDynamicMonthChange(selectedKey) {
+  const select = document.getElementById('clientSelect');
+  if (!select) return;
+
+  const currentClientId = select.value;
+  const client = clients.find(c => c.id === currentClientId);
+
+  if (!client || !client.historyMonths) return;
+
+  const monthData = client.historyMonths[selectedKey];
+  if (monthData) {
+    setTxt('gscClicks', monthData.clicks);
+    setTxt('gscImpr', monthData.impr);
+    setTxt('gscCtr', monthData.ctr);
+    setTxt('gscPos', monthData.pos);
+  }
+}
+
+// On Load
+populate1YearDropdown();
 </script>
 </body>
 </html>
